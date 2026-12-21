@@ -1,7 +1,7 @@
 const CACHE_NAME = 'smartneighbor-v4';
-const STATIC_CACHE = 'smartneighbor-static-v4';
-const DYNAMIC_CACHE = 'smartneighbor-dynamic-v4';
-const API_CACHE = 'smartneighbor-api-v4';
+const STATIC_CACHE = 'smartneighbor-static-v5';
+const DYNAMIC_CACHE = 'smartneighbor-dynamic-v5';
+const API_CACHE = 'smartneighbor-api-v5';
 
 const urlsToCache = [
   '/',
@@ -55,7 +55,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (!cacheWhitelist.includes(cacheName)) {
+          if (cacheName.startsWith('smartneighbor-') && !cacheWhitelist.includes(cacheName)) {
             console.log('[SW] Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
@@ -75,6 +75,11 @@ self.addEventListener('fetch', event => {
 
   // Skip non-GET requests
   if (request.method !== 'GET') {
+    return;
+  }
+
+  // Keep pages, API responses, and Next development assets fresh and private.
+  if (request.mode === 'navigate' || url.pathname.startsWith('/_next/') || url.pathname.startsWith('/api/')) {
     return;
   }
 

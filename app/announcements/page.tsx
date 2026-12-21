@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal';
+import ExcelActions from '@/components/ExcelActions';
+import { announcementColumns } from '@/lib/excelColumns';
 import { showSuccessAlert, showErrorAlert, showConfirmAlert } from '@/lib/swalUtils';
 import { getPermissions, UserRole } from '@/lib/rolePermissions';
 import { announcementService } from '@/services/modules/announcementService';
@@ -122,7 +124,7 @@ export default function AnnouncementsPage() {
       case 'high':
         return 'bg-red-50 border-red-200';
       case 'medium':
-        return 'bg-yellow-50 border-yellow-200';
+        return 'bg-[#f7f6ed] border-yellow-200';
       case 'low':
         return 'bg-green-50 border-green-200';
       default:
@@ -137,9 +139,9 @@ export default function AnnouncementsPage() {
       case 'medium':
         return 'border-l-[#FCD34D]';
       case 'low':
-        return 'border-l-[#66CC66]';
+        return 'border-l-[#35765a]';
       default:
-        return 'border-l-[#003366]';
+        return 'border-l-[#225c45]';
     }
   };
 
@@ -243,18 +245,20 @@ export default function AnnouncementsPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto">
+    <div className="community-page p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#003366]">Pengumuman</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#225c45]">Pengumuman</h2>
           <p className="text-gray-600 mt-1 text-sm md:text-base">Berbagi informasi penting dengan seluruh warga</p>
         </div>
         {isMounted && userRole !== 'warga' && (
-          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
+          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
             + Buat Pengumuman
           </button>
         )}
       </div>
+
+      {isMounted && <ExcelActions title="Pengumuman" endpoint="/announcements/" columns={announcementColumns} />}
 
       {/* Announcements List */}
       <div className="space-y-4">
@@ -266,19 +270,19 @@ export default function AnnouncementsPage() {
               <div className="flex items-start gap-3 sm:gap-4 flex-1 w-full">
                 <span className="text-2xl">{getPriorityIcon(ann.priority)}</span>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-base sm:text-lg font-semibold text-[#003366] break-words">{ann.title}</h3>
+                  <h3 className="text-base sm:text-lg font-semibold text-[#225c45] break-words">{ann.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 mt-1">
-                    <p className="text-xs sm:text-sm font-medium text-[#003366]">
-                      📝 {ann.author || 'Admin'}
+                    <p className="text-xs sm:text-sm font-medium text-[#225c45]">
+                      {ann.author || 'Admin'}
                     </p>
                     {ann.user_role && (
-                      <span className="text-xs px-2 py-0.5 bg-[#003366] text-white rounded-full">
+                      <span className="text-xs px-2 py-0.5 bg-[#225c45] text-white rounded-full">
                         {getRoleLabel(ann.user_role)}
                       </span>
                     )}
                   </div>
                   <p className="text-xs text-gray-500 mt-1">
-                    📅 {dateTime.date} • 🕐 {dateTime.time} WIB
+                    {dateTime.date} • {dateTime.time} WIB
                   </p>
                 </div>
               </div>
@@ -302,15 +306,15 @@ export default function AnnouncementsPage() {
             <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-300/50 ml-0 sm:ml-10">
               {ann.content.length > 150 && (
                 <>
-                  <button onClick={() => openDetailModal(ann)} className="text-[#003366] hover:text-[#004d80] font-medium text-xs sm:text-sm transition-colors">📖 Baca Selengkapnya</button>
+                  <button onClick={() => openDetailModal(ann)} className="text-[#225c45] hover:text-[#174532] font-medium text-xs sm:text-sm transition-colors">Baca Selengkapnya</button>
                   <span className="text-gray-300">•</span>
                 </>
               )}
               {isMounted && userRole !== 'warga' && ann.author === user?.name && (
                 <>
-                  <button onClick={() => openEditModal(ann)} className="text-[#003366] hover:text-[#004d80] font-medium text-xs sm:text-sm transition-colors">✏️ Edit</button>
+                  <button onClick={() => openEditModal(ann)} className="text-[#225c45] hover:text-[#174532] font-medium text-xs sm:text-sm transition-colors">Edit</button>
                   <span className="text-gray-300">•</span>
-                  <button onClick={() => handleDelete(ann)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-xs sm:text-sm transition-colors">🗑️ Hapus</button>
+                  <button onClick={() => handleDelete(ann)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-xs sm:text-sm transition-colors">Hapus</button>
                 </>
               )}
             </div>
@@ -337,7 +341,7 @@ export default function AnnouncementsPage() {
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="Contoh: Pengumuman Pemeliharaan Jalan"
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
           </div>
 
@@ -347,7 +351,7 @@ export default function AnnouncementsPage() {
                 Pengumuman untuk RT *
               </label>
               {rts.length === 0 ? (
-                <div className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-orange-50 text-orange-700 text-sm">
+                <div className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-[#f5f5ec] text-orange-700 text-sm">
                   ⚠️ Tidak ada RT yang tersedia
                 </div>
               ) : (
@@ -355,7 +359,7 @@ export default function AnnouncementsPage() {
                   value={formData.rt_id || ''}
                   onChange={(e) => setFormData({ ...formData, rt_id: parseInt(e.target.value) })}
                   required
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
                 >
                   <option value="">Pilih RT</option>
                   {rts.map((rt: any) => (
@@ -378,7 +382,7 @@ export default function AnnouncementsPage() {
               placeholder="Tuliskan isi pengumuman di sini..."
               required
               rows={5}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -389,7 +393,7 @@ export default function AnnouncementsPage() {
             <select
               value={formData.priority}
               onChange={(e) => setFormData({ ...formData, priority: e.target.value as 'high' | 'medium' | 'low' })}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             >
               <option value="low">🟢 Rendah</option>
               <option value="medium">🟡 Normal</option>
@@ -401,7 +405,7 @@ export default function AnnouncementsPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -437,11 +441,11 @@ export default function AnnouncementsPage() {
               <span className="text-3xl sm:text-4xl">{getPriorityIcon(selectedAnnouncement.priority)}</span>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <p className="text-sm sm:text-base font-semibold text-[#003366]">
-                    📝 {selectedAnnouncement.author || 'Admin'}
+                  <p className="text-sm sm:text-base font-semibold text-[#225c45]">
+                    {selectedAnnouncement.author || 'Admin'}
                   </p>
                   {selectedAnnouncement.user_role && (
-                    <span className="text-xs px-2 py-1 bg-[#003366] text-white rounded-full">
+                    <span className="text-xs px-2 py-1 bg-[#225c45] text-white rounded-full">
                       {selectedAnnouncement.user_role === 'rw' ? 'RW' : selectedAnnouncement.user_role === 'rt' ? 'RT' : 'WARGA'}
                     </span>
                   )}
@@ -450,11 +454,11 @@ export default function AnnouncementsPage() {
                   🏘️ {selectedAnnouncement.rt_name || 'RT'}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-600">
-                  📅 {new Date(selectedAnnouncement.created_at || selectedAnnouncement.date).toLocaleDateString('id-ID', { 
+                  {new Date(selectedAnnouncement.created_at || selectedAnnouncement.date).toLocaleDateString('id-ID', {
                     day: 'numeric', 
                     month: 'long', 
                     year: 'numeric',
-                  })} • 🕐 {new Date(selectedAnnouncement.created_at || selectedAnnouncement.date).toLocaleTimeString('id-ID', {
+                  })} • {new Date(selectedAnnouncement.created_at || selectedAnnouncement.date).toLocaleTimeString('id-ID', {
                     hour: '2-digit',
                     minute: '2-digit',
                     hour12: false
@@ -468,7 +472,7 @@ export default function AnnouncementsPage() {
             <div className="pt-4 border-t border-gray-200">
               <button
                 onClick={() => setDetailModalOpen(false)}
-                className="w-full px-4 py-2.5 sm:py-3 bg-[#003366] hover:bg-[#004d80] text-white font-semibold rounded-lg transition-all text-sm sm:text-base"
+                className="w-full px-4 py-2.5 sm:py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all text-sm sm:text-base"
               >
                 Tutup
               </button>

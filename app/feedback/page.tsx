@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal';
+import ExcelActions from '@/components/ExcelActions';
+import { feedbackColumns } from '@/lib/excelColumns';
 import { showSuccessAlert, showErrorAlert, showConfirmAlert } from '@/lib/swalUtils';
 import { getPermissions, UserRole } from '@/lib/rolePermissions';
 import { feedbackService } from '@/services/modules/feedbackService';
@@ -174,18 +176,20 @@ export default function FeedbackPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto">
+    <div className="community-page p-4 md:p-8 max-w-4xl mx-auto">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#003366]">Feedback & Umpan Balik</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#225c45]">Feedback & Umpan Balik</h2>
           <p className="text-gray-600 mt-1 text-sm md:text-base">Kelola feedback dari warga komunitas</p>
         </div>
         {isMounted && userRole && (
-          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
+          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
             + Berikan Feedback
           </button>
         )}
       </div>
+
+      {isMounted && <ExcelActions title="Keluhan" endpoint="/feedbacks/" columns={feedbackColumns} />}
 
       {/* Feedback List */}
       <div className="space-y-4">
@@ -193,14 +197,14 @@ export default function FeedbackPage() {
                 console.log('Rendering feedback:', fb.id, 'Reply:', fb.reply, 'Replied_by:', fb.replied_by);
                 const dateTime = formatDateTime(fb.created_at || fb.date);
                 return (
-                <div key={fb.id} className="bg-white rounded-xl shadow-sm border-l-4 border-l-[#FF9500] border border-gray-200 hover:shadow-md transition-shadow p-6">
+                <div key={fb.id} className="bg-white rounded-xl shadow-sm border-l-4 border-l-[#225c45] border border-gray-200 hover:shadow-md transition-shadow p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-lg font-semibold text-[#003366]">{fb.title}</h3>
+                      <h3 className="text-lg font-semibold text-[#225c45]">{fb.title}</h3>
                       <div className="flex items-center gap-2 mt-2">
-                        <p className="text-sm font-medium text-[#003366]">👤 {fb.author}</p>
+                        <p className="text-sm font-medium text-[#225c45]">{fb.author}</p>
                         <span className="text-gray-300">•</span>
-                        <p className="text-xs text-gray-500">📅 {dateTime.date} • 🕐 {dateTime.time} WIB</p>
+                        <p className="text-xs text-gray-500">{dateTime.date} • {dateTime.time} WIB</p>
                       </div>
                     </div>
                   </div>
@@ -210,19 +214,19 @@ export default function FeedbackPage() {
                   {/* Reply Section */}
                   {fb.reply && (
                     <div className={`mt-4 border-l-4 p-4 rounded-r-lg ${
-                      fb.replied_by?.includes('RW') ? 'bg-blue-50 border-blue-500' : 'bg-green-50 border-green-500'
+                      fb.replied_by?.includes('RW') ? 'bg-[#edf5ed] border-[#82a68a]' : 'bg-green-50 border-green-500'
                     }`}>
                       <div className="flex items-center gap-2 mb-2">
                         <span className={`font-medium text-sm ${
-                          fb.replied_by?.includes('RW') ? 'text-blue-900' : 'text-green-900'
+                          fb.replied_by?.includes('RW') ? 'text-[#20392a]' : 'text-green-900'
                         }`}>
-                          💬 Balasan dari {fb.replied_by || 'RT'}
+                          Balasan dari {fb.replied_by || 'RT'}
                         </span>
                         {fb.replied_at && (
                           <>
                             <span className="text-gray-400">•</span>
                             <span className={`text-xs ${
-                              fb.replied_by?.includes('RW') ? 'text-blue-600' : 'text-green-600'
+                              fb.replied_by?.includes('RW') ? 'text-[#376b4c]' : 'text-green-600'
                             }`}>
                               {new Date(fb.replied_at).toLocaleDateString('id-ID', { 
                                 day: 'numeric', 
@@ -236,7 +240,7 @@ export default function FeedbackPage() {
                         )}
                       </div>
                       <p className={`text-sm ${
-                        fb.replied_by?.includes('RW') ? 'text-blue-800' : 'text-green-800'
+                        fb.replied_by?.includes('RW') ? 'text-[#28543c]' : 'text-green-800'
                       }`}>{fb.reply}</p>
                     </div>
                   )}
@@ -254,9 +258,9 @@ export default function FeedbackPage() {
                                 <>
                                   <button 
                                     onClick={() => openReplyModal(fb)} 
-                                    className="text-[#003366] hover:text-[#004d80] font-medium text-sm transition-colors"
+                                    className="text-[#225c45] hover:text-[#174532] font-medium text-sm transition-colors"
                                   >
-                                    💬 Balas
+                                    Balas
                                   </button>
                                   <span className="text-gray-300">•</span>
                                 </>
@@ -267,9 +271,9 @@ export default function FeedbackPage() {
                                 <>
                                   <button 
                                     onClick={() => openReplyModal(fb)} 
-                                    className="text-[#003366] hover:text-[#004d80] font-medium text-sm transition-colors"
+                                    className="text-[#225c45] hover:text-[#174532] font-medium text-sm transition-colors"
                                   >
-                                    ✏️ Edit Balasan
+                                    Edit Balasan
                                   </button>
                                   <span className="text-gray-300">•</span>
                                 </>
@@ -291,7 +295,7 @@ export default function FeedbackPage() {
                               // RW replied - RT cannot override (RW is final authority)
                               if (fb.replied_by?.includes('RW')) return (
                                 <>
-                                  <span className="text-blue-600 text-xs font-medium">✓ Sudah direspon oleh RW</span>
+                                  <span className="text-[#376b4c] text-xs font-medium">✓ Sudah direspon oleh RW</span>
                                   <span className="text-gray-300">•</span>
                                 </>
                               );
@@ -309,7 +313,7 @@ export default function FeedbackPage() {
                         
                         {/* Everyone can delete their own feedback */}
                         {fb.author === user?.name && (
-                          <button onClick={() => handleDelete(fb)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-sm transition-colors">🗑️ Hapus</button>
+                          <button onClick={() => handleDelete(fb)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-sm transition-colors">Hapus</button>
                         )}
                       </>
                     )}
@@ -337,7 +341,7 @@ export default function FeedbackPage() {
               placeholder="Tulis balasan Anda di sini..."
               required
               rows={5}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -345,7 +349,7 @@ export default function FeedbackPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -371,36 +375,40 @@ export default function FeedbackPage() {
       {/* Feedback Form Modal */}
       <Modal
         isOpen={modalOpen}
-        title="Berikan Feedback"
+        title="Sampaikan keluhan atau masukan"
         onClose={() => !isLoading && setModalOpen(false)}
         size="md"
       >
         <form onSubmit={handleSubmitFeedback} className="space-y-4">
+          <p className="form-hint">Ceritakan kebutuhan lingkungan dengan jelas agar pengurus dapat menindaklanjuti. Kolom bertanda * wajib diisi.</p>
           <div>
-            <label className="block text-sm font-semibold text-gray-900 mb-2">
+            <label htmlFor="feedback-title" className="block text-sm font-semibold text-gray-900 mb-2">
               Judul *
             </label>
             <input
+              id="feedback-title"
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="Judul feedback Anda"
+              placeholder="Contoh: Lampu jalan di Blok A mati"
+              maxLength={255}
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-900 mb-2">
+            <label htmlFor="feedback-content" className="block text-sm font-semibold text-gray-900 mb-2">
               Deskripsi *
             </label>
             <textarea
+              id="feedback-content"
               value={formData.content}
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-              placeholder="Jelaskan feedback Anda dengan detail..."
+              placeholder="Jelaskan lokasi, masalah, dan sejak kapan terjadi."
               required
               rows={4}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -428,7 +436,7 @@ export default function FeedbackPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>

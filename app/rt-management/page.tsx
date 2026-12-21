@@ -216,12 +216,12 @@ export default function RTManagementPage() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#003366]">Manajemen RT</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#225c45]">Manajemen RT</h2>
           <p className="text-gray-600 mt-1 text-sm md:text-base">Total {rts.length} RT terdaftar</p>
         </div>
         <button
           onClick={openAddModal}
-          className="w-full sm:w-auto px-4 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
+          className="w-full sm:w-auto px-4 py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
         >
           + Tambah RT Baru
         </button>
@@ -268,21 +268,21 @@ export default function RTManagementPage() {
           placeholder="Cari nama, email, atau area..."
           value={searchTerm}
           onChange={(e) => handleSearch(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003366] focus:outline-none"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:outline-none"
         />
       </div>
 
       {/* Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="border-t-4 border-[#FF9500]"></div>
+        <div className="border-t-4 border-[#225c45]"></div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm md:text-base">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50">
-                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#003366]">Nama</th>
-                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#003366] hidden md:table-cell">Email</th>
-                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#003366] hidden md:table-cell">Telepon</th>
-                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#003366]">Aksi</th>
+                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#225c45]">Nama</th>
+                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#225c45] hidden md:table-cell">Email</th>
+                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#225c45] hidden md:table-cell">Telepon</th>
+                <th className="px-3 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-[#225c45]">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -300,7 +300,7 @@ export default function RTManagementPage() {
                 </tr>
               ) : (
                 filteredRts.map((rt) => (
-                  <tr key={rt.id} className="border-b border-gray-100 hover:bg-[#F0F8FF] transition-colors">
+                  <tr key={rt.id} className="border-b border-gray-100 hover:bg-[#edf3ed] transition-colors">
                     <td className="px-3 md:px-6 py-3 md:py-4">
                       <p className="font-medium text-gray-900 text-sm md:text-base">{rt.name}</p>
                       <p className="text-xs text-gray-500 md:hidden">{rt.user_email}</p>
@@ -310,7 +310,7 @@ export default function RTManagementPage() {
                     <td className="px-3 md:px-6 py-3 md:py-4 text-sm space-x-2 flex flex-wrap gap-2">
                       <button
                         onClick={() => router.push(`/rt-management/${rt.id}`)}
-                        className="text-[#003366] hover:text-[#004d80] font-medium text-xs transition-colors whitespace-nowrap"
+                        className="text-[#225c45] hover:text-[#174532] font-medium text-xs transition-colors whitespace-nowrap"
                       >
                         📋 Detail
                       </button>
@@ -327,7 +327,7 @@ export default function RTManagementPage() {
                           });
                           setModalOpen(true);
                         }}
-                        className="text-[#003366] hover:text-[#004d80] font-medium text-xs transition-colors whitespace-nowrap"
+                        className="text-[#225c45] hover:text-[#174532] font-medium text-xs transition-colors whitespace-nowrap"
                       >
                         ✏️ Edit
                       </button>
@@ -365,7 +365,7 @@ export default function RTManagementPage() {
               value={formData.name}
               onChange={handleInputChange}
               placeholder="Masukkan nama RT"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003366] focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
               required
             />
           </div>
@@ -378,7 +378,7 @@ export default function RTManagementPage() {
               value={formData.email}
               onChange={handleInputChange}
               placeholder="Masukkan email RT"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003366] focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
               required
               disabled={editingId !== null}
             />
@@ -393,7 +393,7 @@ export default function RTManagementPage() {
               value={formData.phone || ''}
               onChange={handleInputChange}
               placeholder="Nomor telepon RT"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003366] focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
             />
           </div>
 
@@ -405,7 +405,7 @@ export default function RTManagementPage() {
               onChange={handleInputChange}
               placeholder="Alamat lengkap RT"
               rows={3}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#003366] focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
             />
           </div>
 
@@ -413,7 +413,7 @@ export default function RTManagementPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#003366] text-white py-2 rounded-lg hover:bg-[#002244] font-medium transition-colors disabled:opacity-50"
+              className="flex-1 bg-[#225c45] text-white py-2 rounded-lg hover:bg-[#17382d] font-medium transition-colors disabled:opacity-50"
             >
               {isLoading ? 'Loading...' : editingId ? 'Update' : 'Buat Akun RT'}
             </button>

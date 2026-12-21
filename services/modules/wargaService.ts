@@ -23,7 +23,7 @@ export interface Warga {
   kk?: string;
   jumlah_keluarga?: number;
   kepala_keluarga?: string;
-  user: number;
+  user: number | null;
   user_email: string;
   rt: number;
   rt_name: string;

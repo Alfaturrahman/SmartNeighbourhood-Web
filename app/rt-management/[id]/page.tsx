@@ -309,11 +309,11 @@ export default function RTDetailPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50">
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#003366]">Nama</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#003366]">NIK</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#003366]">Telepon</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#003366]">Alamat</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#003366]">Status</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#225c45]">Nama</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#225c45]">NIK</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#225c45]">Telepon</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#225c45]">Alamat</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-[#225c45]">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -357,7 +357,7 @@ export default function RTDetailPage() {
                   setFeedbackFormData({ title: '', content: '' });
                   setFeedbackModalOpen(true);
                 }}
-                className="px-4 py-2 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
+                className="px-4 py-2 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
               >
                 + Buat Feedback
               </button>
@@ -377,10 +377,10 @@ export default function RTDetailPage() {
                       <div>
                         <p className="font-semibold text-gray-900">{feedback.title || 'Feedback'}</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <p className="text-sm font-medium text-[#003366]">
+                          <p className="text-sm font-medium text-[#225c45]">
                             {feedback.author || feedback.user_name || 'Anonymous'}
                           </p>
-                          <span className="text-xs px-2 py-0.5 bg-[#003366] text-white rounded-full">
+                          <span className="text-xs px-2 py-0.5 bg-[#225c45] text-white rounded-full">
                             {getRoleLabel(feedback.user_role)}
                           </span>
                         </div>
@@ -437,7 +437,7 @@ export default function RTDetailPage() {
                       if (!feedback.reply) return (
                         <button
                           onClick={() => openResponseModal(feedback)}
-                          className="text-[#003366] hover:text-[#004d80] font-medium text-sm transition-colors"
+                          className="text-[#225c45] hover:text-[#174532] font-medium text-sm transition-colors"
                         >
                           💬 Beri Respon
                         </button>
@@ -447,7 +447,7 @@ export default function RTDetailPage() {
                       if (feedback.replied_by === user?.name) return (
                         <button
                           onClick={() => openResponseModal(feedback)}
-                          className="text-[#003366] hover:text-[#004d80] font-medium text-sm transition-colors"
+                          className="text-[#225c45] hover:text-[#174532] font-medium text-sm transition-colors"
                         >
                           ✏️ Edit Respon
                         </button>
@@ -491,7 +491,7 @@ export default function RTDetailPage() {
                   setAnnouncementFormData({ title: '', content: '', priority: 'medium' });
                   setAnnouncementModalOpen(true);
                 }}
-                className="w-full sm:w-auto px-4 py-2 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto px-4 py-2 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
               >
                 + Buat Pengumuman
               </button>
@@ -504,16 +504,16 @@ export default function RTDetailPage() {
               announcements.map((announcement) => {
                 const dateTime = formatDateTime(announcement.created_at || announcement.date);
                 return (
-                <div key={announcement.id} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow border-l-4 border-l-[#003366]">
+                <div key={announcement.id} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow border-l-4 border-l-[#225c45]">
                   <div className="flex flex-col sm:flex-row items-start gap-3 mb-3">
                     <span className="text-2xl">📢</span>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-semibold text-gray-900 text-base sm:text-lg break-words">{announcement.title}</h3>
                       <div className="flex flex-wrap items-center gap-2 mt-1">
-                        <p className="text-xs sm:text-sm font-medium text-[#003366]">
+                        <p className="text-xs sm:text-sm font-medium text-[#225c45]">
                           {announcement.author || 'Admin'}
                         </p>
-                        <span className="text-xs px-2 py-0.5 bg-[#003366] text-white rounded-full">
+                        <span className="text-xs px-2 py-0.5 bg-[#225c45] text-white rounded-full">
                           {getRoleLabel(announcement.user_role)}
                         </span>
                       </div>
@@ -540,7 +540,7 @@ export default function RTDetailPage() {
                     <div className="ml-0 sm:ml-11 mt-2">
                       <button
                         onClick={() => openAnnouncementDetailModal(announcement)}
-                        className="text-[#003366] hover:text-[#004d80] font-medium text-xs sm:text-sm transition-colors"
+                        className="text-[#225c45] hover:text-[#174532] font-medium text-xs sm:text-sm transition-colors"
                       >
                         📖 Baca Selengkapnya
                       </button>
@@ -562,7 +562,7 @@ export default function RTDetailPage() {
     return (
       <div className="p-8 max-w-7xl mx-auto">
         <div className="text-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#003366] mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#225c45] mx-auto"></div>
           <p className="mt-4 text-gray-600">Memuat data RT...</p>
         </div>
       </div>
@@ -575,7 +575,7 @@ export default function RTDetailPage() {
       <div className="mb-6">
         <button
           onClick={() => router.push('/rt-management')}
-          className="text-[#003366] hover:text-[#004d80] font-medium mb-4 flex items-center gap-2"
+          className="text-[#225c45] hover:text-[#174532] font-medium mb-4 flex items-center gap-2"
         >
           ← Kembali ke Manajemen RT
         </button>
@@ -583,7 +583,7 @@ export default function RTDetailPage() {
           <div className="flex items-center gap-4 mb-4">
             <span className="text-4xl">👔</span>
             <div>
-              <h1 className="text-3xl font-bold text-[#003366]">{rtData.name}</h1>
+              <h1 className="text-3xl font-bold text-[#225c45]">{rtData.name}</h1>
               <p className="text-gray-600">{rtData.area || 'Area tidak tersedia'}</p>
             </div>
           </div>
@@ -612,7 +612,7 @@ export default function RTDetailPage() {
               onClick={() => setActiveTab('warga')}
               className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                 activeTab === 'warga'
-                  ? 'border-[#003366] text-[#003366]'
+                  ? 'border-[#225c45] text-[#225c45]'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -622,7 +622,7 @@ export default function RTDetailPage() {
               onClick={() => setActiveTab('feedback')}
               className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                 activeTab === 'feedback'
-                  ? 'border-[#003366] text-[#003366]'
+                  ? 'border-[#225c45] text-[#225c45]'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -632,7 +632,7 @@ export default function RTDetailPage() {
               onClick={() => setActiveTab('pengumuman')}
               className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                 activeTab === 'pengumuman'
-                  ? 'border-[#003366] text-[#003366]'
+                  ? 'border-[#225c45] text-[#225c45]'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -664,7 +664,7 @@ export default function RTDetailPage() {
               onChange={(e) => setResponseText(e.target.value)}
               placeholder="Tulis respon untuk feedback ini..."
               rows={5}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -672,7 +672,7 @@ export default function RTDetailPage() {
             <button
               onClick={handleRespondFeedback}
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isLoading ? 'Mengirim...' : '✓ Kirim Respon'}
             </button>
@@ -705,7 +705,7 @@ export default function RTDetailPage() {
               onChange={(e) => setFeedbackFormData({ ...feedbackFormData, title: e.target.value })}
               placeholder="Contoh: Saran Perbaikan Jalan"
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
           </div>
 
@@ -719,7 +719,7 @@ export default function RTDetailPage() {
               placeholder="Tulis feedback Anda di sini..."
               required
               rows={5}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -727,7 +727,7 @@ export default function RTDetailPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -768,7 +768,7 @@ export default function RTDetailPage() {
               onChange={(e) => setAnnouncementFormData({ ...announcementFormData, title: e.target.value })}
               placeholder="Contoh: Pengumuman Pemeliharaan Jalan"
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
           </div>
 
@@ -782,7 +782,7 @@ export default function RTDetailPage() {
               placeholder="Tuliskan isi pengumuman di sini..."
               required
               rows={5}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -793,7 +793,7 @@ export default function RTDetailPage() {
             <select
               value={announcementFormData.priority}
               onChange={(e) => setAnnouncementFormData({ ...announcementFormData, priority: e.target.value as 'high' | 'medium' | 'low' })}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             >
               <option value="low">🟢 Rendah</option>
               <option value="medium">🟡 Normal</option>
@@ -805,7 +805,7 @@ export default function RTDetailPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -841,11 +841,11 @@ export default function RTDetailPage() {
               <span className="text-3xl sm:text-4xl">{getPriorityIcon(selectedAnnouncement.priority)}</span>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <p className="text-sm sm:text-base font-semibold text-[#003366]">
+                  <p className="text-sm sm:text-base font-semibold text-[#225c45]">
                     📝 {selectedAnnouncement.author || 'Admin'}
                   </p>
                   {selectedAnnouncement.user_role && (
-                    <span className="text-xs px-2 py-1 bg-[#003366] text-white rounded-full">
+                    <span className="text-xs px-2 py-1 bg-[#225c45] text-white rounded-full">
                       {getRoleLabel(selectedAnnouncement.user_role)}
                     </span>
                   )}
@@ -872,7 +872,7 @@ export default function RTDetailPage() {
             <div className="pt-4 border-t border-gray-200">
               <button
                 onClick={() => setAnnouncementDetailModalOpen(false)}
-                className="w-full px-4 py-2.5 sm:py-3 bg-[#003366] hover:bg-[#004d80] text-white font-semibold rounded-lg transition-all text-sm sm:text-base"
+                className="w-full px-4 py-2.5 sm:py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all text-sm sm:text-base"
               >
                 Tutup
               </button>

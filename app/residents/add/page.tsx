@@ -65,7 +65,7 @@ export default function AddResidentPage() {
                       onChange={handleChange}
                       placeholder="Contoh: Budi Santoso"
                       required
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                     />
                   </div>
 
@@ -81,7 +81,7 @@ export default function AddResidentPage() {
                       onChange={handleChange}
                       placeholder="budi@contoh.com"
                       required
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                     />
                   </div>
 
@@ -97,7 +97,7 @@ export default function AddResidentPage() {
                       onChange={handleChange}
                       placeholder="08123456789"
                       required
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                     />
                   </div>
 
@@ -110,7 +110,7 @@ export default function AddResidentPage() {
                       name="status"
                       value={formData.status}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                      className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                     >
                       <option value="aktif">✓ Aktif</option>
                       <option value="tidak aktif">✕ Tidak Aktif</option>
@@ -130,7 +130,7 @@ export default function AddResidentPage() {
                     onChange={handleChange}
                     placeholder="Contoh: Jl. Mawar No. 10, RT 01, RW 02"
                     required
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
                   />
                 </div>
 

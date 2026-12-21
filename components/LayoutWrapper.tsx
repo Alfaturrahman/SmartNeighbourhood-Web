@@ -30,6 +30,9 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
     // If not logged in dan bukan di login page, redirect to login
     if (!logged && pathname !== '/login' && pathname !== '/') {
       router.push('/login');
+    } else if (pathname === '/rt-management' || pathname.startsWith('/rt-management/')) {
+      // RW remains an internal database owner in RT-only mode.
+      router.replace('/dashboard');
     }
 
     // Close sidebar when route changes
@@ -56,7 +59,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
   }
 
   return (
-    <div className="flex h-screen bg-[#F5F5F5] overflow-hidden" suppressHydrationWarning>
+    <div className="flex h-screen bg-[#f3f0e9] overflow-hidden" suppressHydrationWarning>
       {/* Mobile overlay backdrop */}
       {sidebarOpen && (
         <div

@@ -1,84 +1,49 @@
 import Link from 'next/link';
 
+const features = [
+  { number: '01', title: 'Data warga', description: 'Simpan dan temukan informasi warga dengan lebih teratur.' },
+  { number: '02', title: 'Pengumuman', description: 'Bagikan kabar dan informasi penting untuk lingkungan.' },
+  { number: '03', title: 'Suara warga', description: 'Sampaikan masukan dan pantau tanggapan pengurus.' },
+  { number: '04', title: 'Jadwal keamanan', description: 'Lihat jadwal jaga dan petugas yang bertugas.' },
+];
+
 export default function Home() {
-  const features = [
-    { href: '/login', label: '🔐 Masuk', desc: 'Login ke sistem' },
-    { href: '/dashboard', label: '📊 Dashboard', desc: 'Lihat ringkasan data' },
-    { href: '/residents', label: '👥 Manajemen Warga', desc: 'Kelola data warga' },
-    { href: '/security-schedule', label: '🔒 Jadwal Keamanan', desc: 'Atur jadwal petugas' },
-    { href: '/feedback', label: '💬 Feedback', desc: 'Terima masukan warga' },
-    { href: '/announcements', label: '📢 Pengumuman', desc: 'Bagikan informasi' },
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#003366] via-[#004d80] to-[#003366] relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-[#66CC66] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-      <div className="absolute top-40 right-20 w-72 h-72 bg-[#FF9500] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-2000"></div>
-      <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-[#FFD700] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-4000"></div>
+    <main className="landing">
+      <div className="landing-shell">
+        <header className="landing-header">
+          <Link href="/" className="landing-brand" aria-label="Ruang RT, halaman awal">
+            <span className="landing-brand-mark" aria-hidden="true">R</span>
+            <span>Ruang RT<small>UNTUK LINGKUNGAN KITA</small></span>
+          </Link>
+          <nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><Link href="/login" className="landing-header-login">Masuk <span aria-hidden="true">↗</span></Link></nav>
+        </header>
 
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
-        <div className="w-full max-w-6xl">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 bg-[#FF9500] rounded-2xl flex items-center justify-center text-white text-4xl shadow-2xl">
-                🏘️
-              </div>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4 tracking-tight">
-              Smart Neighborhood
-            </h1>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Platform modern untuk mengelola komunitas perumahan Anda dengan mudah, efisien, dan transparan
-            </p>
+        <section className="landing-hero">
+          <div className="landing-hero-copy">
+            <span className="landing-eyebrow"><span /> LEBIH DEKAT DENGAN LINGKUNGAN</span>
+            <h1>Lingkungan rukun, <em>urusan lebih mudah.</em></h1>
+            <p>Satu tempat untuk mengelola informasi warga, berbagi kabar, dan menjaga lingkungan bersama.</p>
+            <div className="landing-hero-actions"><Link href="/login" className="landing-button">Masuk ke Ruang RT <span aria-hidden="true">↗</span></Link><a href="#fitur" className="landing-secondary">Kenali fiturnya <span aria-hidden="true">↓</span></a></div>
           </div>
+          <div className="landing-art" aria-hidden="true">
+            <div className="landing-art-sun" />
+            <div className="landing-art-hill landing-art-hill-back" />
+            <div className="landing-art-hill landing-art-hill-front" />
+            <div className="landing-house house-one"><i /><b /><span /></div>
+            <div className="landing-house house-two"><i /><b /><span /></div>
+            <div className="landing-art-note"><span>BERSAMA LEBIH BAIK</span><strong>Mulai dari<br />lingkungan kita.</strong><small>RT yang terhubung, warga yang nyaman.</small></div>
+          </div>
+        </section>
 
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {features.map((feature) => (
-              <Link
-                key={feature.href}
-                href={feature.href}
-                className="group relative"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#FF9500] to-[#FFD700] rounded-xl blur opacity-0 group-hover:opacity-100 transition duration-500 group-hover:blur-lg"></div>
-                <div className="relative bg-white/95 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all duration-200 transform group-hover:scale-105">
-                  <div className="text-3xl mb-3">{feature.label.split(' ')[0]}</div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                    {feature.label.split(' ').slice(1).join(' ')}
-                  </h3>
-                  <p className="text-sm text-gray-600">{feature.desc}</p>
-                  <div className="mt-4 text-[#003366] font-medium text-sm group-hover:translate-x-1 transition-transform">
-                    Kunjungi →
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+        <section className="landing-features" id="fitur">
+          <div className="landing-section-heading"><div><p className="landing-label">SEMUA DALAM SATU TEMPAT</p><h2>Hal kecil yang membuat<br /><em>hidup bertetangga lebih baik.</em></h2></div><p>Dirancang untuk membantu pengurus dan warga tetap terhubung setiap hari.</p></div>
+          <div className="landing-grid">{features.map((feature) => <article className="landing-card" key={feature.number}><div className="landing-card-top"><span>{feature.number}</span><span aria-hidden="true">✳</span></div><h3>{feature.title}</h3><p>{feature.description}</p></article>)}</div>
+        </section>
 
-          {/* CTA Section */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-8 text-center">
-            <h2 className="text-2xl font-bold text-white mb-3">Siap Mulai?</h2>
-            <p className="text-gray-300 mb-6">
-              Kelola komunitas perumahan Anda dengan efisien dan profesional
-            </p>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95"
-            >
-              Masuk Sekarang →
-            </Link>
-          </div>
-
-          {/* Footer Note */}
-          <div className="text-center mt-12">
-            <p className="text-gray-400 text-sm">
-              Smart Neighborhood Management System v1.0
-            </p>
-          </div>
-        </div>
+        <section className="landing-cta"><div><p className="landing-label">UNTUK PENGURUS & WARGA</p><h2>Yuk, bangun lingkungan<br /><em>yang lebih terhubung.</em></h2><p>Masuk untuk melihat informasi dan aktivitas lingkungan Anda.</p></div><Link href="/login" className="landing-button landing-button-light">Masuk sekarang <span aria-hidden="true">↗</span></Link></section>
+        <footer className="landing-footer"><strong>Ruang RT.</strong><span>Dibuat untuk lingkungan yang lebih dekat.</span><Link href="/login">Masuk</Link></footer>
       </div>
-    </div>
+    </main>
   );
 }

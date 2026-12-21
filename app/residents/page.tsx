@@ -165,13 +165,13 @@ export default function ResidentsPage() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#003366]">Manajemen Warga</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#225c45]">Manajemen Warga</h2>
           <p className="text-gray-600 mt-1 text-sm md:text-base">Total {filteredResidents.length} warga terdaftar</p>
         </div>
         {isMounted && userRole === 'rt' && (
           <button
             onClick={openAddModal}
-            className="w-full sm:w-auto px-4 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
+            className="w-full sm:w-auto px-4 py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
           >
             + Tambah Warga
           </button>
@@ -186,14 +186,14 @@ export default function ResidentsPage() {
             placeholder="🔍 Cari berdasarkan nama atau alamat..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-white"
+            className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-white"
           />
         </div>
         <div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'aktif' | 'tidak aktif')}
-            className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent transition-all duration-200 bg-white"
+            className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent transition-all duration-200 bg-white"
           >
             <option value="all">📊 Semua Status</option>
             <option value="aktif">✓ Aktif</option>
@@ -204,22 +204,22 @@ export default function ResidentsPage() {
 
       {/* Residents Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="border-t-4 border-[#FF9500]"></div>
+        <div className="border-t-4 border-[#225c45]"></div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50">
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Nama</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Email</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Telepon</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Alamat</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Status</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Aksi</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Nama</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Email</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Telepon</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Alamat</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Status</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {paginatedResidents.map((resident) => (
-                <tr key={resident.id} className="border-b border-gray-100 hover:bg-[#F0F8FF] transition-colors">
+                <tr key={resident.id} className="border-b border-gray-100 hover:bg-[#edf3ed] transition-colors">
                   <td className="px-6 py-4 font-medium text-gray-900">{resident.name}</td>
                   <td className="px-6 py-4 text-gray-600 text-sm">{resident.email}</td>
                   <td className="px-6 py-4 text-gray-600 text-sm">{resident.phone}</td>
@@ -238,7 +238,7 @@ export default function ResidentsPage() {
                       <>
                         <button
                           onClick={() => openEditModal(resident)}
-                          className="text-[#003366] hover:text-[#004d80] font-medium text-xs transition-colors"
+                          className="text-[#225c45] hover:text-[#174532] font-medium text-xs transition-colors"
                         >
                           ✏️ Edit
                         </button>
@@ -289,7 +289,7 @@ export default function ResidentsPage() {
                   onClick={() => setCurrentPage(page)}
                   className={`px-3 py-2 rounded-lg font-medium transition-all ${
                     currentPage === page
-                      ? 'bg-[#003366] text-white'
+                      ? 'bg-[#225c45] text-white'
                       : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
                 >
@@ -327,7 +327,7 @@ export default function ResidentsPage() {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Contoh: Budi Santoso"
                 required
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
 
@@ -341,7 +341,7 @@ export default function ResidentsPage() {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="budi@contoh.com"
                 required
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
 
@@ -355,7 +355,7 @@ export default function ResidentsPage() {
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="08123456789"
                 required
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
 
@@ -366,7 +366,7 @@ export default function ResidentsPage() {
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as 'aktif' | 'tidak aktif' })}
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               >
                 <option value="aktif">✓ Aktif</option>
                 <option value="tidak aktif">✕ Tidak Aktif</option>
@@ -384,7 +384,7 @@ export default function ResidentsPage() {
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               placeholder="Jl. Mawar No. 10, RT 01, RW 02"
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
           </div>
 
@@ -392,7 +392,7 @@ export default function ResidentsPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#66CC66] hover:bg-[#59B359] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#35765a] hover:bg-[#225c45] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>

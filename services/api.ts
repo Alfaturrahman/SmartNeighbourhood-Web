@@ -106,7 +106,8 @@ async function retryRequest<T>(
   try {
     return await fn();
   } catch (error) {
-    if (retries === 0) throw error;
+    const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    if (retries === 0 || (status && status !== 429 && status < 500)) throw error;
     
     await new Promise(resolve => setTimeout(resolve, delay));
     return retryRequest(fn, retries - 1, delay * 2);

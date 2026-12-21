@@ -44,13 +44,13 @@ export default function IOSInstallPrompt() {
   if (!showPrompt) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-2xl border-t-4 border-blue-400 animate-slide-up">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-gradient-to-r from-[#225c45] to-[#174532] text-white shadow-2xl border-t-4 border-[#82a68a] animate-slide-up">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-start gap-4">
           {/* Icon */}
           <div className="flex-shrink-0 bg-white rounded-lg p-2 shadow-md">
             <svg 
-              className="w-8 h-8 text-blue-600" 
+              className="w-8 h-8 text-[#376b4c]"
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"

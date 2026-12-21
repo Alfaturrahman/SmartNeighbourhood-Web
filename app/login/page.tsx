@@ -14,7 +14,7 @@ const getRedirectByRole = (role?: string) => {
   console.log("Determining redirect path for role:", role);
   switch (role) {
     case "rw":
-      return "/rt-management";
+      return "/dashboard";
 
     case "rt":
       return "/warga-management";  
@@ -111,10 +111,10 @@ export default function LoginPage() {
      UI
   ================================= */
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#003366] via-[#004d80] to-[#003366] relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#225c45] via-[#174532] to-[#225c45] relative overflow-hidden">
       {/* Background Decoration */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-[#66CC66] rounded-full blur-3xl opacity-20 animate-pulse"></div>
-      <div className="absolute -bottom-8 right-0 w-96 h-96 bg-[#FF9500] rounded-full blur-3xl opacity-20 animate-pulse delay-2000"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 bg-[#35765a] rounded-full blur-3xl opacity-20 animate-pulse"></div>
+      <div className="absolute -bottom-8 right-0 w-96 h-96 bg-[#225c45] rounded-full blur-3xl opacity-20 animate-pulse delay-2000"></div>
 
       <div className="relative z-10 w-full max-w-md px-6">
         <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-8 border border-white/20">
@@ -122,7 +122,7 @@ export default function LoginPage() {
           {/* HEADER */}
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
-              <div className="w-12 h-12 bg-[#003366] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+              <div className="w-12 h-12 bg-[#225c45] rounded-xl flex items-center justify-center text-white text-xl font-bold">
                 🏘️
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={isLoading}
-                className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#003366] focus:bg-white transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#225c45] focus:bg-white transition-all"
               />
             </div>
 
@@ -174,7 +174,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 disabled={isLoading}
-                className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#003366] focus:bg-white transition-all"
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#225c45] focus:bg-white transition-all"
               />
             </div>
 
@@ -182,7 +182,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold py-3 rounded-lg transition-all mt-6 shadow-lg hover:scale-105 active:scale-95 disabled:opacity-70"
+              className="w-full bg-[#225c45] hover:bg-[#174532] text-white font-semibold py-3 rounded-lg transition-all mt-6 shadow-lg hover:scale-105 active:scale-95 disabled:opacity-70"
             >
               {isLoading ? (
                 <span className="flex items-center justify-center gap-2">

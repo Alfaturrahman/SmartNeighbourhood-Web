@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { getPermissions, roleLabels, roleIcons, UserRole } from '@/lib/rolePermissions';
+import { roleLabels, UserRole } from '@/lib/rolePermissions';
 
 interface MenuItem {
   href: string;
@@ -15,13 +15,13 @@ interface SidebarProps {
 }
 
 const MENU_ITEMS: MenuItem[] = [
-  { href: '/rt-management', label: 'Manajemen RT', icon: '👔', roles: ['rw'] },
-  { href: '/warga-management', label: 'Manajemen Warga', icon: '👥', roles: ['rt'] },
-  { href: '/security-personnel', label: 'Master Keamanan', icon: '🛟', roles: ['rw'] },
-  { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '🔐', roles: ['rw'] },
-  { href: '/jadwal-jaga', label: 'Jadwal Jaga Hari Ini', icon: '🛡️', roles: ['rt', 'warga'] },
-  { href: '/feedback', label: 'Feedback', icon: '💬', roles: ['rw', 'rt', 'warga'] },
-  { href: '/announcements', label: 'Pengumuman', icon: '📢', roles: ['rw', 'rt', 'warga'] },
+  { href: '/dashboard', label: 'Ruang Kendali', icon: '⌂', roles: ['rw', 'rt', 'warga'] },
+  { href: '/warga-management', label: 'Manajemen Warga', icon: '◉', roles: ['rt'] },
+  { href: '/security-personnel', label: 'Petugas Keamanan', icon: '◇', roles: ['rt'] },
+  { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '▦', roles: ['rt'] },
+  { href: '/jadwal-jaga', label: 'Jadwal Hari Ini', icon: '◷', roles: ['rt', 'warga'] },
+  { href: '/feedback', label: 'Suara Warga', icon: '▤', roles: ['rw', 'rt', 'warga'] },
+  { href: '/announcements', label: 'Pengumuman', icon: '◫', roles: ['rw', 'rt', 'warga'] },
 ];
 
 export default function Sidebar({ onClose }: SidebarProps) {
@@ -47,16 +47,14 @@ export default function Sidebar({ onClose }: SidebarProps) {
   };
 
   return (
-    <nav className="p-4 space-y-2 flex-1 overflow-y-auto">
+    <nav className="p-4 flex-1 overflow-y-auto" aria-label="Navigasi utama">
       {userRole && (
-        <div className="mb-6 pb-4 border-b border-gray-200">
-          <p className="text-xs font-semibold text-[#003366] uppercase tracking-wider">Akses sebagai</p>
-          <p className="text-sm font-bold text-[#003366] mt-1 flex items-center gap-2">
-            <span>{roleIcons[userRole]}</span>
-            {roleLabels[userRole]}
-          </p>
+        <div className="mb-7 rounded-2xl bg-[#f0f5ef] p-4">
+          <p className="text-[10px] font-bold text-[#698075] uppercase tracking-wider">Akses sebagai</p>
+          <p className="text-sm font-semibold text-[#225c45] mt-2">{roleLabels[userRole]}</p>
         </div>
       )}
+      <p className="px-3 mb-3 text-[10px] font-bold tracking-widest text-[#8b9890]">MENU UTAMA</p>
       
       {visibleMenuItems.map((item) => {
         const isActive = pathname === item.href;
@@ -65,13 +63,14 @@ export default function Sidebar({ onClose }: SidebarProps) {
             key={item.href}
             href={item.href}
             onClick={handleNavigate}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex items-center gap-3 px-3 py-3 mb-1 rounded-xl text-sm font-medium transition-colors ${
               isActive
-                ? 'bg-[#E8F4F8] text-[#003366] border-l-4 border-[#003366]'
-                : 'text-gray-700 hover:bg-[#F0F8FF] hover:text-[#003366]'
+                ? 'bg-[#e5f0e7] text-[#225c45] font-semibold'
+                : 'text-gray-700 hover:bg-[#edf3ed] hover:text-[#225c45]'
             }`}
           >
-            <span className="text-xl">{item.icon}</span>
+            <span aria-hidden="true" className="w-6 text-center text-xl leading-none text-[#47745c]">{item.icon}</span>
             <span>{item.label}</span>
           </Link>
         );

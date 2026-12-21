@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal';
+import ExcelActions from '@/components/ExcelActions';
+import { personnelColumns } from '@/lib/excelColumns';
 import { showSuccessAlert, showErrorAlert, showConfirmAlert } from '@/lib/swalUtils';
 import { getPermissions, UserRole } from '@/lib/rolePermissions';
 import { securityPersonnelService } from '@/services/modules/securityPersonnelService';
@@ -153,18 +155,20 @@ export default function SecurityPersonnelPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto">
+    <div className="community-page p-4 md:p-8 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#003366]">Master Data Keamanan</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#225c45]">Petugas Keamanan</h2>
           <p className="text-gray-600 mt-1 text-sm md:text-base">Kelola data petugas keamanan</p>
         </div>
-        {isMounted && userRole === 'rw' && (
-          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#FF9500] hover:bg-[#FF8C00] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
+        {isMounted && userRole === 'rt' && (
+          <button onClick={openAddModal} className="w-full sm:w-auto px-4 py-3 bg-[#225c45] hover:bg-[#174532] text-white font-semibold rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
             + Tambah Petugas
           </button>
         )}
       </div>
+
+      {isMounted && userRole === 'rt' && <ExcelActions title="Petugas keamanan" endpoint="/security-personnel/" columns={personnelColumns} importKind="security-personnel" onImported={fetchPersonnel} filter={(person) => [person.name, person.phone, person.email].some((value) => String(value || '').toLowerCase().includes(searchTerm.toLowerCase()))} />}
 
       {/* Search Bar */}
       <div className="mb-6">
@@ -173,29 +177,28 @@ export default function SecurityPersonnelPage() {
           placeholder="Cari berdasarkan nama, nomor telepon, atau email..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-white"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-white"
         />
       </div>
 
       {/* Personnel Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="border-t-4 border-[#FF9500]"></div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50">
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Nama</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Telepon</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366] hidden md:table-cell">Email</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366] hidden md:table-cell">Area</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Status</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#003366]">Aksi</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Nama</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Telepon</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45] hidden md:table-cell">Email</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45] hidden md:table-cell">Area</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Status</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-[#225c45]">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {filteredPersonnel.length > 0 ? (
                 filteredPersonnel.map((person) => (
-                  <tr key={person.id} className="border-b border-gray-100 hover:bg-[#F0F8FF] transition-colors">
+                  <tr key={person.id} className="border-b border-gray-100 hover:bg-[#edf3ed] transition-colors">
                     <td className="px-6 py-4 font-medium text-gray-900">{person.name}</td>
                     <td className="px-6 py-4 text-gray-600 text-sm">{person.phone}</td>
                     <td className="px-6 py-4 text-gray-600 text-sm hidden md:table-cell">{person.email || '-'}</td>
@@ -210,11 +213,11 @@ export default function SecurityPersonnelPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-sm space-x-2">
-                      {isMounted && userRole === 'rw' ? (
+                      {isMounted && userRole === 'rt' ? (
                         <>
-                          <button onClick={() => openEditModal(person)} className="text-[#003366] hover:text-[#004d80] font-medium text-xs transition-colors">✏️ Edit</button>
+                          <button onClick={() => openEditModal(person)} className="text-[#225c45] hover:text-[#174532] font-medium text-xs transition-colors">Edit</button>
                           <span className="text-gray-300">•</span>
-                          <button onClick={() => handleDelete(person)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-xs transition-colors">🗑️ Hapus</button>
+                          <button onClick={() => handleDelete(person)} className="text-[#EF4444] hover:text-[#DC2626] font-medium text-xs transition-colors">Hapus</button>
                         </>
                       ) : (
                         <span className="text-gray-400 text-xs">Hanya lihat</span>
@@ -251,7 +254,7 @@ export default function SecurityPersonnelPage() {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Nama petugas keamanan"
                 required
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
             <div>
@@ -262,7 +265,7 @@ export default function SecurityPersonnelPage() {
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="08123456789"
                 required
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
             <div>
@@ -272,7 +275,7 @@ export default function SecurityPersonnelPage() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="email@example.com"
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
             <div>
@@ -282,7 +285,7 @@ export default function SecurityPersonnelPage() {
                 value={formData.area}
                 onChange={(e) => setFormData({ ...formData, area: e.target.value })}
                 placeholder="Area/Lapangan"
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -294,7 +297,7 @@ export default function SecurityPersonnelPage() {
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               placeholder="Alamat lengkap"
               rows={2}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -303,7 +306,7 @@ export default function SecurityPersonnelPage() {
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value as 'aktif' | 'tidak aktif' })}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             >
               <option value="aktif">✓ Aktif</option>
               <option value="tidak aktif">✕ Tidak Aktif</option>
@@ -317,7 +320,7 @@ export default function SecurityPersonnelPage() {
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Catatan tambahan (opsional)"
               rows={2}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -325,7 +328,7 @@ export default function SecurityPersonnelPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-[#FF9500] hover:bg-[#FF8C00] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 bg-[#225c45] hover:bg-[#174532] disabled:bg-gray-400 text-white font-semibold py-2 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
