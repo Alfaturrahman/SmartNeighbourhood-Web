@@ -1,6 +1,9 @@
 import { useRouter } from 'next/navigation';
 import { tokenManager } from '@/lib/tokenManager';
 import Swal from 'sweetalert2';
+import { useState } from 'react';
+import Modal from './Modal';
+import { authService } from '@/services/modules/authService';
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -9,6 +12,26 @@ interface HeaderProps {
 
 export default function Header({ onMenuClick, sidebarOpen }: HeaderProps) {
   const router = useRouter();
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+
+  const changePassword = async (event: React.FormEvent) => {
+    event.preventDefault(); setPasswordError('');
+    if (newPassword !== confirmPassword) { setPasswordError('Konfirmasi sandi baru tidak cocok.'); return; }
+    setSavingPassword(true);
+    try {
+      await authService.changePassword(currentPassword, newPassword);
+      tokenManager.clearAuth();
+      await Swal.fire({ icon: 'success', title: 'Sandi berhasil diubah', text: 'Silakan masuk kembali dengan sandi baru.' });
+      router.replace('/login');
+    } catch (error: any) {
+      setPasswordError(error?.response?.data?.error || 'Sandi tidak dapat diubah. Coba lagi.');
+    } finally { setSavingPassword(false); }
+  };
 
   const handleLogout = async () => {
     const result = await Swal.fire({
@@ -79,13 +102,23 @@ export default function Header({ onMenuClick, sidebarOpen }: HeaderProps) {
         </div>
 
         {/* Right: Logout */}
-        <button
+        <div className="flex gap-2"><button type="button" onClick={() => { setCurrentPassword(''); setNewPassword(''); setConfirmPassword(''); setPasswordError(''); setPasswordOpen(true); }} className="px-3 md:px-4 py-2 text-sm font-semibold text-[#375c48] hover:bg-[#edf3ed] rounded-xl transition-colors whitespace-nowrap">Ubah sandi</button><button
           onClick={handleLogout}
           className="px-4 py-2 text-sm font-semibold text-[#375c48] border border-[#dce6dd] hover:bg-[#edf3ed] rounded-xl transition-colors whitespace-nowrap"
         >
           Keluar
-        </button>
+        </button></div>
       </div>
+      <Modal isOpen={passwordOpen} title="Ubah sandi" onClose={() => { if (!savingPassword) setPasswordOpen(false); }}>
+        <form onSubmit={changePassword} className="space-y-4">
+          <p className="form-hint">Gunakan sandi minimal 8 karakter yang sulit ditebak. Setelah diubah, semua sesi akan keluar.</p>
+          {passwordError && <p role="alert" className="excel-error">{passwordError}</p>}
+          <label className="block">Sandi saat ini *<input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} className="w-full mt-2 border" required /></label>
+          <label className="block">Sandi baru *<input type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} className="w-full mt-2 border" required /></label>
+          <label className="block">Konfirmasi sandi baru *<input type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} className="w-full mt-2 border" required /></label>
+          <div className="flex justify-end gap-3 pt-3"><button type="button" onClick={() => setPasswordOpen(false)} disabled={savingPassword} className="px-5 rounded-xl bg-gray-100">Batal</button><button type="submit" disabled={savingPassword} className="px-5 text-white font-semibold">{savingPassword ? 'Menyimpan...' : 'Ubah sandi'}</button></div>
+        </form>
+      </Modal>
     </header>
   );
 }
