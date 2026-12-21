@@ -28,3 +28,7 @@ export const familyColumns = [
   { key: 'number', label: 'Nomor KK' }, { key: 'head_name', label: 'Kepala Keluarga' },
   { key: 'house_number', label: 'Nomor Rumah' }, { key: 'occupancy', label: 'Status Tinggal' }, { key: 'resident_count', label: 'Jumlah Anggota' },
 ];
+export const feeInvoiceColumns = [
+  { key: 'house_number', label: 'Rumah' }, { key: 'fee_name', label: 'Iuran' }, { key: 'period', label: 'Periode' },
+  { key: 'amount', label: 'Tagihan' }, { key: 'paid', label: 'Dibayar' }, { key: 'outstanding', label: 'Sisa' },
+];
