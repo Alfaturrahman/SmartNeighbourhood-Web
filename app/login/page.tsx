@@ -19,6 +19,9 @@ const getRedirectByRole = (role?: string) => {
     case "rt":
       return "/warga-management";  
 
+    case "staff":
+      return "/kas";
+
     case "warga":
       return "/announcements";
 

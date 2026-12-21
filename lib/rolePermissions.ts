@@ -1,5 +1,5 @@
 // Role-based permission system
-export type UserRole = 'rw' | 'rt' | 'warga';
+export type UserRole = 'rw' | 'rt' | 'staff' | 'warga';
 
 export interface Permission {
   // RW-only permissions
@@ -22,6 +22,12 @@ export interface Permission {
 }
 
 export const rolePermissions: Record<UserRole, Permission> = {
+  staff: {
+    canManageRT: false, canViewAllRTData: false, canManageSecurityData: false,
+    canManageResidents: false, canManageAnnouncements: false, canManageFeedback: false,
+    canViewResidents: false, canViewSchedule: false, canViewAnnouncements: false,
+    canViewFeedback: false, canSubmitFeedback: false, canManageSchedule: false,
+  },
   rw: {
     // RW (Rukun Warga) - Community Head - Full access
     canManageRT: true,
@@ -78,11 +84,13 @@ export const getPermissions = (role?: UserRole | string | null): Permission => {
 export const roleLabels: Record<UserRole, string> = {
   rw: 'Rukun Warga',
   rt: 'Rukun Tetangga',
+  staff: 'Bendahara',
   warga: 'Warga',
 };
 
 export const roleIcons: Record<UserRole, string> = {
   rw: '👨‍💼',
   rt: '👷',
+  staff: '👤',
   warga: '👤',
 };
