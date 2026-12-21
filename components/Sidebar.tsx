@@ -21,6 +21,7 @@ const MENU_ITEMS: MenuItem[] = [
   { href: '/iuran', label: 'Iuran', icon: '◫', roles: ['rt', 'staff', 'warga'] },
   { href: '/kas', label: 'Kas RT', icon: '▣', roles: ['rt', 'staff'] },
   { href: '/pengurus', label: 'Pengurus', icon: '◉', roles: ['rt'] },
+  { href: '/surat', label: 'Persuratan', icon: '▤', roles: ['rt', 'warga'] },
   { href: '/security-personnel', label: 'Petugas Keamanan', icon: '◇', roles: ['rt'] },
   { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '▦', roles: ['rt'] },
   { href: '/jadwal-jaga', label: 'Jadwal Hari Ini', icon: '◷', roles: ['rt', 'warga'] },
