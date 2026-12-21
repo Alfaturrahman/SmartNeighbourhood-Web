@@ -132,13 +132,14 @@ export default function RTManagementPage() {
       } else {
         // Create new RT
         const response = await rtService.create(formData);
-        const generatedPass = response.data?.generated_password || 'passw0rd';
+        const generatedPass = response.data?.generated_password;
+        if (!generatedPass) throw new Error('Akun dibuat, tetapi sandi tidak diterima.');
         setGeneratedPassword(generatedPass);
         
         // Show password modal
         await showSuccessAlert(
           'RT Berhasil Dibuat',
-          `Email: ${response.data?.user_email}\nPassword: ${generatedPass}\n\nPassword default untuk semua akun baru adalah: passw0rd\nBagikan kredensial ini ke RT untuk login.`
+          `Email: ${response.data?.user_email}\nPassword: ${generatedPass}\n\nSimpan dan bagikan sandi ini secara aman kepada RT.`
         );
       }
 
@@ -186,13 +187,13 @@ export default function RTManagementPage() {
     try {
       setIsLoading(true);
       const response = await rtService.resetPassword(id);
-      console.log('Reset RT Password Response:', response);
-      const newPassword = response.data?.data?.new_password || response.data?.new_password || 'passw0rd';
+      const newPassword = response.data?.data?.new_password || response.data?.new_password;
+      if (!newPassword) throw new Error('Sandi sudah direset, tetapi sandi baru tidak diterima.');
       const userEmail = response.data?.data?.user_email || response.data?.user_email || 'Email tidak ditemukan';
       setGeneratedPassword(newPassword);
       await showSuccessAlert(
         'Password RT Direset',
-        `Email: ${userEmail}\nPassword Baru: ${newPassword}\n\nPassword telah direset ke default: passw0rd\nBagikan password ini ke RT.`
+        `Email: ${userEmail}\nPassword Baru: ${newPassword}\n\nSimpan dan bagikan sandi ini secara aman kepada RT.`
       );
     } catch (error: any) {
       console.error('Error:', error);

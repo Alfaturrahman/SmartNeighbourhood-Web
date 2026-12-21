@@ -51,8 +51,6 @@ export default function LoginPage() {
 
       const response = await authService.login(email, password);
 
-      console.log("Login response:", response);
-
       // Backend expected:
       // { access, refresh, user, message }
 

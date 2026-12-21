@@ -141,11 +141,12 @@ export default function WargaManagementPage() {
       } else {
         // Create new warga
         const response = await wargaService.create(formData);
-        const generatedPass = response.data?.generated_password || 'passw0rd';
+        const generatedPass = response.data?.generated_password;
+        if (!generatedPass) throw new Error('Akun dibuat, tetapi sandi tidak diterima. Hubungi pengurus untuk reset.');
         
         await showSuccessAlert(
           'Warga Berhasil Ditambahkan',
-          `Email: ${response.data?.user_email}\nPassword: ${generatedPass}\n\nPassword default untuk semua akun baru adalah: passw0rd\nBagikan kredensial ini ke Warga untuk login.`
+          `Email: ${response.data?.user_email}\nPassword: ${generatedPass}\n\nSimpan dan bagikan sandi ini secara aman kepada warga.`
         );
       }
 
@@ -213,13 +214,13 @@ export default function WargaManagementPage() {
     try {
       setIsLoading(true);
       const response = await wargaService.resetPassword(id);
-      console.log('Reset Warga Password Response:', response);
-      const newPassword = response.data?.data?.new_password || response.data?.new_password || 'passw0rd';
+      const newPassword = response.data?.data?.new_password || response.data?.new_password;
+      if (!newPassword) throw new Error('Sandi sudah direset, tetapi sandi baru tidak diterima.');
       const userEmail = response.data?.data?.user_email || response.data?.user_email || 'Email tidak ditemukan';
       
       await showSuccessAlert(
         'Password Warga Direset',
-        `Email: ${userEmail}\nPassword Baru: ${newPassword}\n\nPassword telah direset ke default: passw0rd\nBagikan password ini ke Warga.`
+        `Email: ${userEmail}\nPassword Baru: ${newPassword}\n\nSimpan dan bagikan sandi ini secara aman kepada warga.`
       );
       fetchWargas();
     } catch (error: any) {
