@@ -17,6 +17,7 @@ interface SidebarProps {
 const MENU_ITEMS: MenuItem[] = [
   { href: '/dashboard', label: 'Ruang Kendali', icon: '⌂', roles: ['rw', 'rt', 'warga'] },
   { href: '/warga-management', label: 'Manajemen Warga', icon: '◉', roles: ['rt'] },
+  { href: '/rumah-kk', label: 'Rumah & KK', icon: '⌂', roles: ['rt'] },
   { href: '/security-personnel', label: 'Petugas Keamanan', icon: '◇', roles: ['rt'] },
   { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '▦', roles: ['rt'] },
   { href: '/jadwal-jaga', label: 'Jadwal Hari Ini', icon: '◷', roles: ['rt', 'warga'] },

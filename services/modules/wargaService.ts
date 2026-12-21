@@ -10,6 +10,7 @@ export interface WargaCreateData {
   kk?: string;
   jumlah_keluarga?: number;
   kepala_keluarga?: string;
+  family?: number | null;
 }
 
 export interface Warga {
@@ -27,6 +28,7 @@ export interface Warga {
   user_email: string;
   rt: number;
   rt_name: string;
+  family: number | null;
   created_at: string;
   updated_at: string;
 }

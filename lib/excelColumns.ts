@@ -20,3 +20,11 @@ export const scheduleColumns = [
   { key: 'date', label: 'Tanggal' }, { key: 'start_date', label: 'Tanggal Mulai' }, { key: 'end_date', label: 'Tanggal Berakhir' },
   { key: 'time', label: 'Jam' }, { key: 'status', label: 'Status' }, { key: 'notes', label: 'Catatan' },
 ];
+export const houseColumns = [
+  { key: 'number', label: 'Nomor Rumah' }, { key: 'address', label: 'Alamat' },
+  { key: 'owner_name', label: 'Pemilik' }, { key: 'family_count', label: 'Jumlah KK' },
+];
+export const familyColumns = [
+  { key: 'number', label: 'Nomor KK' }, { key: 'head_name', label: 'Kepala Keluarga' },
+  { key: 'house_number', label: 'Nomor Rumah' }, { key: 'occupancy', label: 'Status Tinggal' }, { key: 'resident_count', label: 'Jumlah Anggota' },
+];

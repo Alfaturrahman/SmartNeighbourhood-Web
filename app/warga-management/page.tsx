@@ -5,12 +5,15 @@ import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
 import { residentColumns } from '@/lib/excelColumns';
+import client from '@/services/api';
 import { showSuccessAlert, showErrorAlert, showConfirmAlert } from '@/lib/swalUtils';
 import { wargaService } from '@/services/modules/wargaService';
 import type { Warga, WargaCreateData } from '@/services/modules/wargaService';
 
 export default function WargaManagementPage() {
   const [wargas, setWargas] = useState<Warga[]>([]);
+  const [families, setFamilies] = useState<{ id: number; number: string; head_name: string; house_number: string }[]>([]);
+  const [familyError, setFamilyError] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -51,6 +54,19 @@ export default function WargaManagementPage() {
     
     setUser(parsedUser);
     fetchWargas();
+    const loadFamilies = async () => {
+      try {
+        const all = [];
+        for (let page = 1; page <= 1000; page++) {
+          const { data } = await client.get('/families/', { params: { page } });
+          if (!Array.isArray(data.results)) throw new Error('Format KK tidak valid');
+          all.push(...data.results);
+          if (!data.next) { setFamilies(all); return; }
+        }
+        throw new Error('Terlalu banyak halaman');
+      } catch { setFamilyError(true); }
+    };
+    loadFamilies();
   }, [router]);
 
   const fetchWargas = async () => {
@@ -353,6 +369,7 @@ export default function WargaManagementPage() {
                               kk: warga.kk || '',
                               jumlah_keluarga: warga.jumlah_keluarga || 1,
                               kepala_keluarga: warga.kepala_keluarga || '',
+                              family: warga.family ?? null,
                             });
                             setModalOpen(true);
                           }}
@@ -497,7 +514,7 @@ export default function WargaManagementPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Nomor Kartu Keluarga (KK)</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Nomor KK (data lama)</label>
               <input
                 type="text"
                 name="kk"
@@ -537,6 +554,10 @@ export default function WargaManagementPage() {
             </div>
           </div>
 
+          {editingId && <div>
+            <label htmlFor="resident-family" className="block text-sm font-medium text-gray-700 mb-2">Kartu keluarga</label>
+            {familyError ? <p role="alert" className="text-sm text-red-700">Daftar KK gagal dimuat. Muat ulang halaman untuk mengubah KK.</p> : <select id="resident-family" value={formData.family ?? ''} onChange={(e) => setFormData({ ...formData, family: e.target.value ? Number(e.target.value) : null })} className="w-full px-4 py-2 border border-gray-300 rounded-lg"><option value="">Belum terhubung ke KK</option>{families.map((family) => <option key={family.id} value={family.id}>{family.head_name} — {family.number} — {family.house_number}</option>)}</select>}
+          </div>}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
             <select
@@ -660,6 +681,7 @@ export default function WargaManagementPage() {
                     kk: selectedWarga.kk || '',
                     jumlah_keluarga: selectedWarga.jumlah_keluarga || 1,
                     kepala_keluarga: selectedWarga.kepala_keluarga || '',
+                    family: selectedWarga.family ?? null,
                   });
                   setModalOpen(true);
                 }}
