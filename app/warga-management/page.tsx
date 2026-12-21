@@ -46,7 +46,7 @@ export default function WargaManagementPage() {
     const parsedUser = JSON.parse(userData);
     
     // Only RT can access this page
-    if (parsedUser.role !== 'rt') {
+    if (parsedUser.role !== 'rt' && !(parsedUser.role === 'staff' && parsedUser.staff_position === 'sekretaris')) {
       showErrorAlert('Akses Ditolak', 'Hanya RT yang dapat mengelola Warga');
       router.push('/dashboard');
       return;
@@ -257,7 +257,7 @@ export default function WargaManagementPage() {
         </button>
       </div>
 
-      {user?.role === 'rt' && <ExcelActions title="Warga" endpoint="/residents/" columns={residentColumns} importKind="residents" onImported={fetchWargas} filter={(warga) => (statusFilter === 'all' || warga.status === statusFilter) && [warga.name, warga.email, warga.phone].some((value) => String(value || '').toLowerCase().includes(searchTerm.toLowerCase()))} />}
+      {(user?.role === 'rt' || (user?.role === 'staff' && user?.staff_position === 'sekretaris')) && <ExcelActions title="Warga" endpoint="/residents/" columns={residentColumns} importKind="residents" onImported={fetchWargas} filter={(warga) => (statusFilter === 'all' || warga.status === statusFilter) && [warga.name, warga.email, warga.phone].some((value) => String(value || '').toLowerCase().includes(searchTerm.toLowerCase()))} />}
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">

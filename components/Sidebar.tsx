@@ -16,12 +16,12 @@ interface SidebarProps {
 
 const MENU_ITEMS: MenuItem[] = [
   { href: '/dashboard', label: 'Ruang Kendali', icon: '⌂', roles: ['rw', 'rt', 'warga'] },
-  { href: '/warga-management', label: 'Manajemen Warga', icon: '◉', roles: ['rt'] },
-  { href: '/rumah-kk', label: 'Rumah & KK', icon: '⌂', roles: ['rt'] },
+  { href: '/warga-management', label: 'Manajemen Warga', icon: '◉', roles: ['rt', 'staff'] },
+  { href: '/rumah-kk', label: 'Rumah & KK', icon: '⌂', roles: ['rt', 'staff'] },
   { href: '/iuran', label: 'Iuran', icon: '◫', roles: ['rt', 'staff', 'warga'] },
   { href: '/kas', label: 'Kas RT', icon: '▣', roles: ['rt', 'staff'] },
   { href: '/pengurus', label: 'Pengurus', icon: '◉', roles: ['rt'] },
-  { href: '/surat', label: 'Persuratan', icon: '▤', roles: ['rt', 'warga'] },
+  { href: '/surat', label: 'Persuratan', icon: '▤', roles: ['rt', 'staff', 'warga'] },
   { href: '/security-personnel', label: 'Petugas Keamanan', icon: '◇', roles: ['rt'] },
   { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '▦', roles: ['rt'] },
   { href: '/jadwal-jaga', label: 'Jadwal Hari Ini', icon: '◷', roles: ['rt', 'warga'] },
@@ -32,17 +32,22 @@ const MENU_ITEMS: MenuItem[] = [
 export default function Sidebar({ onClose }: SidebarProps) {
   const pathname = usePathname();
   const [userRole, setUserRole] = useState<UserRole | null>(null);
+  const [staffPosition, setStaffPosition] = useState('');
 
   useEffect(() => {
     const userData = localStorage.getItem('user');
     if (userData) {
       const user = JSON.parse(userData);
       setUserRole(user.role || 'warga');
+      setStaffPosition(user.staff_position || '');
     }
   }, []);
 
   const visibleMenuItems = MENU_ITEMS.filter((item) =>
-    item.roles.includes(userRole || 'warga')
+    item.roles.includes(userRole || 'warga') && (userRole !== 'staff' ||
+      (staffPosition === 'bendahara' && ['/kas', '/iuran'].includes(item.href)) ||
+      (staffPosition === 'sekretaris' && ['/warga-management', '/rumah-kk', '/surat'].includes(item.href)) ||
+      (staffPosition === 'penagih' && item.href === '/iuran'))
   );
 
   const handleNavigate = () => {
@@ -56,7 +61,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
       {userRole && (
         <div className="mb-7 rounded-2xl bg-[#f0f5ef] p-4">
           <p className="text-[10px] font-bold text-[#698075] uppercase tracking-wider">Akses sebagai</p>
-          <p className="text-sm font-semibold text-[#225c45] mt-2">{roleLabels[userRole]}</p>
+          <p className="text-sm font-semibold text-[#225c45] mt-2">{userRole === 'staff' ? ({ bendahara: 'Bendahara', sekretaris: 'Sekretaris', penagih: 'Petugas penagihan' }[staffPosition] || 'Pengurus') : roleLabels[userRole]}</p>
         </div>
       )}
       <p className="px-3 mb-3 text-[10px] font-bold tracking-widest text-[#8b9890]">MENU UTAMA</p>

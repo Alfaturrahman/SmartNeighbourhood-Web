@@ -9,7 +9,7 @@ import Swal from "sweetalert2";
 /* ================================
    ROLE BASED REDIRECT HELPER
 ================================ */
-const getRedirectByRole = (role?: string) => {
+const getRedirectByRole = (role?: string, position?: string) => {
 
   console.log("Determining redirect path for role:", role);
   switch (role) {
@@ -20,7 +20,7 @@ const getRedirectByRole = (role?: string) => {
       return "/warga-management";  
 
     case "staff":
-      return "/kas";
+      return position === 'sekretaris' ? '/rumah-kk' : position === 'penagih' ? '/iuran' : '/kas';
 
     case "warga":
       return "/announcements";
@@ -81,7 +81,7 @@ export default function LoginPage() {
       /* ==========================
          ROLE REDIRECT
       ========================== */
-      const redirectPath = getRedirectByRole(response.user.role);
+      const redirectPath = getRedirectByRole(response.user.role, response.user.staff_position);
 
       console.log("Redirecting to:", redirectPath);
 
