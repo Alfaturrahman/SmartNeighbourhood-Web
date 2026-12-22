@@ -1,7 +1,5 @@
-const CACHE_NAME = 'smartneighbor-v4';
-const STATIC_CACHE = 'smartneighbor-static-v5';
-const DYNAMIC_CACHE = 'smartneighbor-dynamic-v5';
-const API_CACHE = 'smartneighbor-api-v5';
+const STATIC_CACHE = 'smartneighbor-static-v6';
+const DYNAMIC_CACHE = 'smartneighbor-dynamic-v6';
 
 const urlsToCache = [
   '/',
@@ -49,7 +47,7 @@ self.addEventListener('install', event => {
 // Activate event
 self.addEventListener('activate', event => {
   console.log('[SW] Activating Service Worker...');
-  const cacheWhitelist = [STATIC_CACHE, DYNAMIC_CACHE, API_CACHE];
+  const cacheWhitelist = [STATIC_CACHE, DYNAMIC_CACHE];
   
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -78,41 +76,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Keep pages, API responses, and Next development assets fresh and private.
-  if (request.mode === 'navigate' || url.pathname.startsWith('/_next/') || url.pathname.startsWith('/api/')) {
+  // API data stays private and is never stored by this service worker.
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
     return;
   }
 
-  // Strategy 1: API calls - Network First with Cache Fallback
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const clonedResponse = response.clone();
-            caches.open(API_CACHE).then(cache => {
-              cache.put(request, clonedResponse);
-              limitCacheSize(API_CACHE, MAX_CACHE_SIZE);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          return caches.match(request).then(cachedResponse => {
-            return cachedResponse || new Response(
-              JSON.stringify({ error: 'Offline - No cached data available' }),
-              { 
-                status: 503,
-                headers: { 'Content-Type': 'application/json' }
-              }
-            );
-          });
-        })
-    );
-    return;
-  }
-
-  // Strategy 2: Static assets (CSS, JS, fonts, images) - Cache First
+  // Static files can load without a network connection.
   if (
     url.pathname.includes('/_next/') || 
     url.pathname.match(/\.(css|js|woff|woff2|ttf|eot|svg|png|jpg|jpeg|gif|webp|ico)$/)
@@ -143,7 +112,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Strategy 3: Pages - Network First with Cache Fallback
+  // Pages stay fresh online and remain available after one successful visit.
   event.respondWith(
     fetch(request)
       .then(response => {
