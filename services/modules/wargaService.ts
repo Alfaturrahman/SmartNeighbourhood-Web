@@ -26,6 +26,7 @@ export interface Warga {
   kepala_keluarga?: string;
   user: number | null;
   user_email: string;
+  login_active: boolean | null;
   rt: number;
   rt_name: string;
   family: number | null;

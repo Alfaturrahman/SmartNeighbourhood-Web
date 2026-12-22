@@ -18,6 +18,7 @@ const MENU_ITEMS: MenuItem[] = [
   { href: '/dashboard', label: 'Ruang Kendali', icon: '⌂', roles: ['rw', 'rt', 'warga'] },
   { href: '/warga-management', label: 'Manajemen Warga', icon: '◉', roles: ['rt', 'staff'] },
   { href: '/rumah-kk', label: 'Rumah & KK', icon: '⌂', roles: ['rt', 'staff'] },
+  { href: '/mutasi', label: 'Mutasi Warga', icon: '⇄', roles: ['rt', 'staff'] },
   { href: '/iuran', label: 'Iuran', icon: '◫', roles: ['rt', 'staff', 'warga'] },
   { href: '/kas', label: 'Kas RT', icon: '▣', roles: ['rt', 'staff'] },
   { href: '/pengurus', label: 'Pengurus', icon: '◉', roles: ['rt'] },
@@ -48,7 +49,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
   const visibleMenuItems = MENU_ITEMS.filter((item) =>
     item.roles.includes(userRole || 'warga') && (userRole !== 'staff' ||
       (staffPosition === 'bendahara' && ['/kas', '/iuran', '/agenda'].includes(item.href)) ||
-      (staffPosition === 'sekretaris' && ['/warga-management', '/rumah-kk', '/surat', '/inventaris', '/agenda'].includes(item.href)) ||
+      (staffPosition === 'sekretaris' && ['/warga-management', '/rumah-kk', '/mutasi', '/surat', '/inventaris', '/agenda'].includes(item.href)) ||
       (staffPosition === 'penagih' && ['/iuran', '/agenda'].includes(item.href)))
   );
 

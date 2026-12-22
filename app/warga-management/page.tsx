@@ -231,6 +231,20 @@ export default function WargaManagementPage() {
     }
   };
 
+  const handleLoginStatus = async (warga: Warga) => {
+    const active = !warga.login_active;
+    const reason = window.prompt(`Alasan ${active ? 'mengaktifkan' : 'menonaktifkan'} login ${warga.name}:`);
+    if (!reason?.trim()) return;
+    if (!window.confirm(`${active ? 'Aktifkan' : 'Nonaktifkan'} login ${warga.name}? Sesi sebelumnya akan berakhir.`)) return;
+    try {
+      setIsLoading(true);
+      await client.post(`/residents/${warga.id}/login_status/`, { active, reason: reason.trim() });
+      await showSuccessAlert('Berhasil', `Login warga ${active ? 'diaktifkan' : 'dinonaktifkan'}.`);
+      await fetchWargas();
+    } catch (err: any) { await showErrorAlert('Gagal', err.response?.data?.error || 'Status login tidak dapat diubah.'); }
+    finally { setIsLoading(false); }
+  };
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
@@ -335,6 +349,7 @@ export default function WargaManagementPage() {
                       <p className="font-medium text-gray-900 text-sm md:text-base">{warga.name}</p>
                       <p className="text-xs text-gray-500 md:hidden">{warga.email}</p>
                       {!warga.user && <p className="text-xs text-[#8b6d40] mt-1">Profil tanpa akun login</p>}
+                      {warga.user && warga.login_active === false && <p className="text-xs text-[#8b6d40] mt-1">Login nonaktif</p>}
                     </td>
                     <td className="px-3 md:px-6 py-3 md:py-4 text-gray-600 text-sm hidden md:table-cell">{warga.email}</td>
                     <td className="px-3 md:px-6 py-3 md:py-4 text-gray-600 text-sm hidden md:table-cell">{warga.phone || '-'}</td>
@@ -384,6 +399,7 @@ export default function WargaManagementPage() {
                         >
                           Reset sandi
                         </button>}
+                        {user?.role === 'rt' && warga.user && (warga.login_active || warga.status === 'aktif') && <button type="button" disabled={isLoading} onClick={() => handleLoginStatus(warga)}>{warga.login_active ? 'Nonaktifkan login' : 'Aktifkan login'}</button>}
                         <button
                           onClick={() => handleDeleteWarga(warga.id, warga.name)}
                           className="text-[#EF4444] hover:text-[#DC2626] font-medium text-xs transition-colors whitespace-nowrap"
@@ -561,8 +577,10 @@ export default function WargaManagementPage() {
           </div>}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+            {editingId && <p className="text-xs text-gray-500 mb-2">Ubah status melalui menu Mutasi Warga.</p>}
             <select
               name="status"
+              disabled={Boolean(editingId)}
               value={formData.status}
               onChange={handleInputChange}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
