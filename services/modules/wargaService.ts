@@ -35,6 +35,8 @@ export interface Warga {
 }
 
 export const wargaService = {
+  createProfile: async (data: WargaCreateData) => (await client.post('/residents/', data)).data,
+  createLogin: async (id: number, email: string) => (await client.post(`/residents/${id}/create_login/`, { email })).data,
   // Get all residents
   getAll: async () => {
     try {

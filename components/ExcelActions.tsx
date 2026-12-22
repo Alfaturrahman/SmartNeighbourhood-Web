@@ -34,7 +34,7 @@ async function workbook(columns: Column[], rows: Record<string, unknown>[], file
     instructions.columns = [{ width: 100 }];
     [
       'Isi data di sheet Data mulai baris 2. Jangan ubah nama atau urutan kolom.',
-      templateKind === 'residents' ? 'Wajib: Nama, Email, Telepon, dan Alamat. Impor hanya membuat profil, bukan akun login.' : 'Wajib: Nama dan Telepon.',
+      templateKind === 'residents' ? 'Wajib: Nama. Email, telepon, dan alamat opsional. Impor hanya membuat profil; email diperlukan untuk membuat akun login.' : 'Wajib: Nama dan Telepon.',
       'Status boleh kosong, aktif, atau tidak aktif. Maksimal 500 baris.',
       'Isi telepon, nomor KTP, dan nomor KK sebagai teks. KTP dan KK jika diisi harus 16 digit.',
       'Data duplikat akan dilewati. Simpan kembali sebagai file .xlsx.',

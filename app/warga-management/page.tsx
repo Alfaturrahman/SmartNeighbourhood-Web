@@ -17,6 +17,7 @@ export default function WargaManagementPage() {
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [withLogin, setWithLogin] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [selectedWarga, setSelectedWarga] = useState<Warga | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -98,6 +99,7 @@ export default function WargaManagementPage() {
 
   const openAddModal = () => {
     setEditingId(null);
+    setWithLogin(false);
     setFormData({
       name: '',
       email: '',
@@ -121,12 +123,12 @@ export default function WargaManagementPage() {
     e.preventDefault();
     
     // Validation
-    if (!formData.name || !formData.email) {
-      await showErrorAlert('Validasi', 'Nama dan Email harus diisi');
+    if (!formData.name.trim() || (!editingId && withLogin && !formData.email.trim())) {
+      await showErrorAlert('Validasi', 'Nama wajib diisi; email wajib untuk akun login.');
       return;
     }
 
-    if (!formData.email.includes('@')) {
+    if (formData.email && !formData.email.includes('@')) {
       await showErrorAlert('Validasi', 'Format email tidak valid');
       return;
     }
@@ -138,7 +140,7 @@ export default function WargaManagementPage() {
         // Update existing warga
         await wargaService.update(editingId, formData);
         await showSuccessAlert('Berhasil', 'Data warga berhasil diperbarui');
-      } else {
+      } else if (withLogin) {
         // Create new warga
         const response = await wargaService.create(formData);
         const generatedPass = response.data?.generated_password;
@@ -148,6 +150,9 @@ export default function WargaManagementPage() {
           'Warga Berhasil Ditambahkan',
           `Email: ${response.data?.user_email}\nPassword: ${generatedPass}\n\nSimpan dan bagikan sandi ini secara aman kepada warga.`
         );
+      } else {
+        await wargaService.createProfile(formData);
+        await showSuccessAlert('Berhasil', 'Profil warga berhasil ditambahkan tanpa akun login.');
       }
 
       setModalOpen(false);
@@ -179,6 +184,19 @@ export default function WargaManagementPage() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleCreateLogin = async (warga: Warga) => {
+    const email = window.prompt(`Email login untuk ${warga.name}. Email profil akan diperbarui jika berbeda.`, warga.email || '');
+    if (email === null) return;
+    try {
+      setIsLoading(true);
+      const result = await wargaService.createLogin(warga.id, email);
+      await showSuccessAlert('Akun dibuat', `Email: ${result.email}\nPassword: ${result.password}\n${result.active ? '' : 'Akun masih nonaktif. Ketua dapat mengaktifkannya setelah warga aktif.\n'}Simpan dan bagikan sandi ini secara aman.`);
+      await fetchWargas();
+    } catch (error: any) {
+      await showErrorAlert('Gagal membuat akun', error.response?.data?.error || 'Periksa email dan coba lagi.');
+    } finally { setIsLoading(false); }
   };
 
   const handleDeleteWarga = async (id: number, name: string) => {
@@ -351,7 +369,7 @@ export default function WargaManagementPage() {
                       {!warga.user && <p className="text-xs text-[#8b6d40] mt-1">Profil tanpa akun login</p>}
                       {warga.user && warga.login_active === false && <p className="text-xs text-[#8b6d40] mt-1">Login nonaktif</p>}
                     </td>
-                    <td className="px-3 md:px-6 py-3 md:py-4 text-gray-600 text-sm hidden md:table-cell">{warga.email}</td>
+                    <td className="px-3 md:px-6 py-3 md:py-4 text-gray-600 text-sm hidden md:table-cell">{warga.email || '-'}</td>
                     <td className="px-3 md:px-6 py-3 md:py-4 text-gray-600 text-sm hidden md:table-cell">{warga.phone || '-'}</td>
                     <td className="px-3 md:px-6 py-3 md:py-4">
                       <span
@@ -393,6 +411,7 @@ export default function WargaManagementPage() {
                         >
                           Edit
                         </button>
+                        {!warga.user && <button type="button" disabled={isLoading} onClick={() => handleCreateLogin(warga)}>Buat login</button>}
                         {warga.user && <button
                           onClick={() => handleResetWargaPassword(warga.id, warga.name)}
                           className="text-orange-600 hover:text-orange-800 font-medium text-xs transition-colors whitespace-nowrap"
@@ -477,8 +496,9 @@ export default function WargaManagementPage() {
             />
           </div>
 
+          {!editingId && <label className="flex items-center gap-2"><input type="checkbox" checked={withLogin} onChange={(e) => setWithLogin(e.target.checked)} /> Buat akun login untuk warga</label>}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Email (Login) *</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Email {withLogin && !editingId ? '*' : '(opsional)'}</label>
             <input
               type="email"
               name="email"
@@ -486,10 +506,10 @@ export default function WargaManagementPage() {
               onChange={handleInputChange}
               placeholder="Masukkan email warga"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#225c45] focus:border-transparent"
-              required
+              required={!editingId && withLogin}
               disabled={editingId !== null}
             />
-            {!editingId && <p className="text-xs text-gray-500 mt-1">Email akan digunakan untuk login</p>}
+            {!editingId && withLogin && <p className="text-xs text-gray-500 mt-1">Email akan digunakan untuk login</p>}
           </div>
 
           <div>
@@ -571,10 +591,10 @@ export default function WargaManagementPage() {
             </div>
           </div>
 
-          {editingId && <div>
+          <div>
             <label htmlFor="resident-family" className="block text-sm font-medium text-gray-700 mb-2">Kartu keluarga</label>
             {familyError ? <p role="alert" className="text-sm text-red-700">Daftar KK gagal dimuat. Muat ulang halaman untuk mengubah KK.</p> : <select id="resident-family" value={formData.family ?? ''} onChange={(e) => setFormData({ ...formData, family: e.target.value ? Number(e.target.value) : null })} className="w-full px-4 py-2 border border-gray-300 rounded-lg"><option value="">Belum terhubung ke KK</option>{families.map((family) => <option key={family.id} value={family.id}>{family.head_name} — {family.number} — {family.house_number}</option>)}</select>}
-          </div>}
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
             {editingId && <p className="text-xs text-gray-500 mb-2">Ubah status melalui menu Mutasi Warga.</p>}
