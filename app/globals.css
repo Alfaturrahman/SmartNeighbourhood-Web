@@ -41,6 +41,7 @@ button, input, select, textarea { font-family: inherit; }
 .form-dialog form > div:last-child.flex { padding-top: 18px; margin-top: 4px; border-top: 1px solid #e6eee5; }
 .form-hint { padding: 13px 14px; border: 1px solid #d9e8d9; border-radius: 11px; background: #edf5ed; color: #506b58; font-size: 13px; line-height: 1.55; }
 .form-dialog .excel-error { margin: 0; border: 1px solid #f0c8c1; }
+.registration-form input, .registration-form textarea { width: 100%; margin-top: 7px; padding: 11px 13px; border: 1px solid #cfded0; border-radius: 11px; background: #fbfcf9; font-weight: 400; }.registration-form textarea { min-height: 90px; }.registration-form input:focus, .registration-form textarea:focus { outline: 0; border-color: #4e8a62; box-shadow: 0 0 0 3px #83ae8b40; background: #fff; }
 .excel-actions { margin: 0 0 20px; }
 .excel-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .excel-buttons button, .excel-result button, .excel-preview-buttons button { min-height: 40px; padding: 9px 14px; border: 1px solid #d6e3d7; border-radius: 10px; background: white; color: #28543c; font-size: 13px; font-weight: 600; }
