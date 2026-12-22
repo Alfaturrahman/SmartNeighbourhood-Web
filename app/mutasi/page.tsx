@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
+import { showReasonConfirmAlert } from '@/lib/swalUtils';
 
 type Resident = { id: number; name: string; status: string };
 type Movement = { id: number; resident_name: string; kind_label: string; effective_on: string; notes: string; status_before: string; status_after: string; created_by_name: string; reversed_at: string | null; reversal_reason: string };
@@ -46,10 +47,10 @@ export default function MutasiPage() {
     finally { setSaving(false); }
   };
   const reverse = async (movement: Movement) => {
-    const reason = window.prompt('Alasan pembatalan mutasi:');
-    if (!reason?.trim() || !window.confirm(`Batalkan mutasi terakhir ${movement.resident_name}? Status warga akan dikembalikan.`)) return;
+    const reason = await showReasonConfirmAlert('Batalkan mutasi?', `Status ${movement.resident_name} akan dikembalikan. Riwayat mutasi tetap tersimpan.`, 'Ya, batalkan');
+    if (!reason) return;
     setSaving(true); setError('');
-    try { await client.post(`/resident-movements/${movement.id}/reverse/`, { reason: reason.trim() }); setNotice('Mutasi dibatalkan dan riwayat tetap tersimpan.'); await load(); }
+    try { await client.post(`/resident-movements/${movement.id}/reverse/`, { reason }); setNotice('Mutasi dibatalkan dan riwayat tetap tersimpan.'); await load(); }
     catch (err) { setError(detail(err)); } finally { setSaving(false); }
   };
 

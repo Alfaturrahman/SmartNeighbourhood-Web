@@ -7,6 +7,7 @@ import Modal from '@/components/Modal';
 import AttachmentButton from '@/components/AttachmentButton';
 import ExcelActions from '@/components/ExcelActions';
 import { feeInvoiceColumns } from '@/lib/excelColumns';
+import { showConfirmAlert, showReasonConfirmAlert } from '@/lib/swalUtils';
 
 type Fee = { id: number; name: string; amount: string; active: boolean };
 type House = { id: number; number: string };
@@ -95,18 +96,18 @@ export default function IuranPage() {
     finally { setSaving(false); }
   };
   const verify = async (payment: Payment, decision: 'confirm' | 'reject') => {
-    if (!window.confirm(`${decision === 'confirm' ? 'Terima' : 'Tolak'} pembayaran rumah ${payment.house_number}?`)) return;
+    const confirmed = await showConfirmAlert(decision === 'confirm' ? 'Terima pembayaran?' : 'Tolak pembayaran?', `Pembayaran rumah ${payment.house_number} akan ${decision === 'confirm' ? 'diterima.' : 'ditolak.'}`, decision === 'confirm' ? 'Ya, terima' : 'Ya, tolak');
+    if (!confirmed.isConfirmed) return;
     setSaving(true); setError('');
     try { await client.post(`/fee-payments/${payment.id}/verify/`, { decision }); setNotice(decision === 'confirm' ? 'Pembayaran diterima.' : 'Pembayaran ditolak.'); await load(role, position); }
     catch (err) { setError(errorMessage(err)); }
     finally { setSaving(false); }
   };
   const reverse = async (payment: Payment) => {
-    const reason = window.prompt('Tuliskan alasan pembatalan pembayaran:');
-    if (!reason?.trim()) return;
-    if (!window.confirm('Pembayaran yang dibatalkan akan menambah kembali sisa tagihan. Lanjutkan?')) return;
+    const reason = await showReasonConfirmAlert('Batalkan pembayaran?', 'Sisa tagihan akan bertambah kembali. Riwayat pembayaran tetap tersimpan.', 'Ya, batalkan');
+    if (!reason) return;
     setSaving(true); setError('');
-    try { await client.post(`/fee-payments/${payment.id}/reverse/`, { reason: reason.trim() }); setNotice('Pembayaran dibatalkan. Riwayat tetap tersimpan.'); await load(role, position); }
+    try { await client.post(`/fee-payments/${payment.id}/reverse/`, { reason }); setNotice('Pembayaran dibatalkan. Riwayat tetap tersimpan.'); await load(role, position); }
     catch (err) { setError(errorMessage(err)); }
     finally { setSaving(false); }
   };

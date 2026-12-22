@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
+import { showReasonConfirmAlert } from '@/lib/swalUtils';
 
 type Event = { id: number; title: string; kind: string; kind_label: string; scheduled_at: string; location: string; description: string; status: 'scheduled' | 'cancelled'; cancellation_reason: string };
 const columns = [{ key: 'title', label: 'Kegiatan' }, { key: 'kind_label', label: 'Jenis' }, { key: 'scheduled_at', label: 'Waktu WIB' }, { key: 'location', label: 'Lokasi' }, { key: 'description', label: 'Keterangan' }, { key: 'status', label: 'Status' }, { key: 'cancellation_reason', label: 'Alasan Pembatalan' }];
@@ -39,10 +40,10 @@ export default function AgendaPage() {
     finally { setSaving(false); }
   };
   const cancel = async (event: Event) => {
-    const reason = window.prompt('Tuliskan alasan pembatalan kegiatan:');
-    if (!reason?.trim() || !window.confirm(`Batalkan kegiatan ${event.title}?`)) return;
+    const reason = await showReasonConfirmAlert('Batalkan kegiatan?', `${event.title} akan dibatalkan dan tetap tersimpan di riwayat.`, 'Ya, batalkan');
+    if (!reason) return;
     setSaving(true); setError('');
-    try { await client.post(`/community-events/${event.id}/cancel/`, { reason: reason.trim() }); setNotice('Agenda dibatalkan; riwayat tetap tersedia.'); await load(); }
+    try { await client.post(`/community-events/${event.id}/cancel/`, { reason }); setNotice('Agenda dibatalkan; riwayat tetap tersedia.'); await load(); }
     catch (err: any) { setError(err.response?.data?.error || 'Agenda gagal dibatalkan.'); } finally { setSaving(false); }
   };
 

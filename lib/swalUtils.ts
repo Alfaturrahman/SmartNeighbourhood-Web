@@ -34,6 +34,17 @@ export const showConfirmAlert = (title: string, message: string, confirmText = '
   });
 };
 
+export const showReasonConfirmAlert = async (title: string, message: string, confirmText: string, inputLabel = 'Alasan') => {
+  const result = await Swal.fire({
+    icon: 'warning', title, text: message, input: 'textarea', inputLabel,
+    inputPlaceholder: 'Tuliskan alasan dengan jelas.', inputAttributes: { maxlength: '255' },
+    showCancelButton: true, confirmButtonColor: '#b14e3b', cancelButtonColor: '#6b7280',
+    confirmButtonText: confirmText, cancelButtonText: 'Batal',
+    inputValidator: (value) => value.trim() ? undefined : `${inputLabel} wajib diisi.`,
+  });
+  return result.isConfirmed ? result.value.trim() : null;
+};
+
 export const showInfoAlert = (title: string, message?: string) => {
   return Swal.fire({
     icon: 'info',

@@ -5,6 +5,7 @@ import client from '@/services/api';
 import Modal from '@/components/Modal';
 import AttachmentButton from '@/components/AttachmentButton';
 import ExcelActions from '@/components/ExcelActions';
+import { showConfirmAlert, showReasonConfirmAlert } from '@/lib/swalUtils';
 
 type Account = { id: number; name: string; kind: 'cash' | 'bank'; opening_balance: string; balance: string };
 type Entry = { id: number; account_name: string; direction: 'in' | 'out'; amount: string; description: string; transaction_date: string; status: 'pending' | 'posted' | 'rejected' | 'reversed'; created_by_name: string; approved_by_name: string | null; reversal_reason: string };
@@ -75,16 +76,17 @@ export default function KasPage() {
     finally { setSaving(false); }
   };
   const decide = async (entry: Entry, decision: 'approve' | 'reject') => {
-    if (!window.confirm(`${decision === 'approve' ? 'Setujui' : 'Tolak'} pengeluaran ${money(entry.amount)}?`)) return;
+    const confirmed = await showConfirmAlert(decision === 'approve' ? 'Setujui pengeluaran?' : 'Tolak pengeluaran?', `${money(entry.amount)} akan ${decision === 'approve' ? 'dicatat sebagai pengeluaran.' : 'ditolak.'}`, decision === 'approve' ? 'Ya, setujui' : 'Ya, tolak');
+    if (!confirmed.isConfirmed) return;
     setSaving(true); setError('');
     try { await client.post(`/cash-transactions/${entry.id}/decide/`, { decision }); setNotice(decision === 'approve' ? 'Pengeluaran disetujui.' : 'Pengeluaran ditolak.'); await load(); }
     catch (err) { setError(detail(err)); } finally { setSaving(false); }
   };
   const reverse = async (entry: Entry) => {
-    const reason = window.prompt('Tuliskan alasan pembatalan transaksi:');
-    if (!reason?.trim() || !window.confirm('Pembatalan akan mengubah saldo. Lanjutkan?')) return;
+    const reason = await showReasonConfirmAlert('Batalkan transaksi?', 'Pembatalan akan mengubah saldo dan riwayat tetap tersimpan.', 'Ya, batalkan');
+    if (!reason) return;
     setSaving(true); setError('');
-    try { await client.post(`/cash-transactions/${entry.id}/reverse/`, { reason: reason.trim() }); setNotice('Transaksi dibatalkan. Riwayat tetap tersimpan.'); await load(); }
+    try { await client.post(`/cash-transactions/${entry.id}/reverse/`, { reason }); setNotice('Transaksi dibatalkan. Riwayat tetap tersimpan.'); await load(); }
     catch (err) { setError(detail(err)); } finally { setSaving(false); }
   };
   const inRange = (item: Entry) => (!fromDate || item.transaction_date >= fromDate) && (!toDate || item.transaction_date <= toDate);
