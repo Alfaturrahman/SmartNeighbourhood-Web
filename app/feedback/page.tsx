@@ -376,39 +376,43 @@ export default function FeedbackPage() {
       <Modal
         isOpen={modalOpen}
         title="Sampaikan keluhan atau masukan"
+        description="Laporan masuk langsung ke pengurus RT untuk ditinjau."
         onClose={() => !isLoading && setModalOpen(false)}
         size="md"
       >
-        <form onSubmit={handleSubmitFeedback} className="space-y-4">
-          <p className="form-hint">Ceritakan kebutuhan lingkungan dengan jelas agar pengurus dapat menindaklanjuti. Kolom bertanda * wajib diisi.</p>
+        <form onSubmit={handleSubmitFeedback} className="feedback-report-form space-y-4">
+          <div className="rounded-2xl border border-[#dbe9da] bg-[#f2f7f1] p-4">
+            <p className="text-sm font-bold text-[#315c43]">Agar cepat ditangani</p>
+            <p className="mt-1 text-sm leading-6 text-[#607665]">Tulis masalah utama pada judul, lalu jelaskan lokasi dan kondisi terkini pada detail.</p>
+          </div>
           <div>
             <label htmlFor="feedback-title" className="block text-sm font-semibold text-gray-900 mb-2">
-              Judul *
+              Ringkas masalahnya <span className="text-[#b14e3b]">*</span>
             </label>
             <input
               id="feedback-title"
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="Contoh: Lampu jalan di Blok A mati"
+              placeholder="Contoh: Lampu jalan Blok A mati"
               maxLength={255}
               required
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all"
             />
+            <p className="mt-2 text-xs text-[#819084]">Contoh baik: masalah + lokasi.</p>
           </div>
 
           <div>
             <label htmlFor="feedback-content" className="block text-sm font-semibold text-gray-900 mb-2">
-              Deskripsi *
+              Detail laporan <span className="text-[#b14e3b]">*</span>
             </label>
             <textarea
               id="feedback-content"
               value={formData.content}
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-              placeholder="Jelaskan lokasi, masalah, dan sejak kapan terjadi."
+              placeholder="Contoh: Di depan rumah nomor 12, lampu tidak menyala sejak tadi malam. Area menjadi gelap saat ronda."
               required
-              rows={4}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#225c45] focus:border-transparent bg-gray-50 focus:bg-white transition-all resize-none"
+              rows={5}
+              maxLength={2000}
             />
           </div>
 

@@ -6,9 +6,10 @@ interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  description?: string;
 }
 
-export default function Modal({ isOpen, title, onClose, children, size = 'md' }: ModalProps) {
+export default function Modal({ isOpen, title, onClose, children, size = 'md', description }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -43,8 +44,8 @@ export default function Modal({ isOpen, title, onClose, children, size = 'md' }:
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className={`form-dialog bg-white rounded-2xl shadow-2xl w-full mx-4 max-h-[90vh] overflow-y-auto ${sizeClasses[size]} border border-[#e2e9e1] animate-in fade-in zoom-in-95 duration-200`}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-bold text-[#225c45]">{title}</h2>
+        <div className="form-dialog-header flex items-start justify-between gap-4 px-6 py-5 border-b border-[#e2e9e1]">
+          <div><p className="text-[10px] font-bold tracking-[.16em] text-[#7a947f] mb-1">LAYANAN RT</p><h2 className="text-lg font-bold text-[#225c45]">{title}</h2>{description && <p className="mt-1 text-sm text-[#718076] leading-5">{description}</p>}</div>
           <button
             onClick={onClose}
             type="button"
