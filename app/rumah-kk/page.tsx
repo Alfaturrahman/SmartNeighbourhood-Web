@@ -5,6 +5,7 @@ import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
 import { houseColumns, familyColumns } from '@/lib/excelColumns';
+import { showConfirmAlert } from '@/lib/swalUtils';
 
 type House = { id: number; number: string; address: string; owner_name: string; family_count: number };
 type Family = { id: number; number: string; head_name: string; house: number; house_number: string; occupancy: 'owner' | 'tenant' | 'other'; resident_count: number };
@@ -60,7 +61,8 @@ export default function RumahKKPage() {
   };
 
   const remove = async (kind: 'house' | 'family', id: number, label: string) => {
-    if (!window.confirm(`Hapus ${kind === 'house' ? 'rumah' : 'KK'} ${label}?`)) return;
+    const result = await showConfirmAlert(`Hapus ${kind === 'house' ? 'rumah' : 'KK'}?`, `${label} akan dihapus. Data terkait yang masih digunakan tidak dapat dihapus.`, 'Ya, hapus');
+    if (!result.isConfirmed) return;
     try { await client.delete(`/${kind === 'house' ? 'houses' : 'families'}/${id}/`); await load(); }
     catch (err: any) { setError(err.response?.data?.error || 'Data gagal dihapus.'); }
   };

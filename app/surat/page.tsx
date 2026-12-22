@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
+import { showConfirmAlert, showReasonConfirmAlert } from '@/lib/swalUtils';
 
 type Letter = { id: number; kind_label: string; purpose: string; status: 'pending' | 'approved' | 'rejected'; number: string; applicant_name: string; rejection_reason: string; created_at: string };
 const columns = [{ key: 'number', label: 'Nomor Surat' }, { key: 'applicant_name', label: 'Pemohon' }, { key: 'kind_label', label: 'Jenis' }, { key: 'purpose', label: 'Keperluan' }, { key: 'status', label: 'Status' }, { key: 'created_at', label: 'Diajukan' }, { key: 'rejection_reason', label: 'Alasan Penolakan' }];
@@ -44,8 +45,8 @@ export default function SuratPage() {
   };
   const decide = async (letter: Letter, decision: 'approve' | 'reject') => {
     let reason = '';
-    if (decision === 'reject') { const input = window.prompt('Tuliskan alasan penolakan:'); if (!input?.trim()) return; reason = input.trim(); }
-    if (!window.confirm(`${decision === 'approve' ? 'Setujui' : 'Tolak'} pengajuan ${letter.applicant_name}?`)) return;
+    if (decision === 'reject') { const input = await showReasonConfirmAlert('Tolak pengajuan surat?', `Pengajuan ${letter.applicant_name} akan ditolak.`, 'Ya, tolak', 'Alasan penolakan'); if (!input) return; reason = input; }
+    else { const result = await showConfirmAlert('Setujui pengajuan surat?', `Pengajuan ${letter.applicant_name} siap diproses dan dicetak.`, 'Ya, setujui'); if (!result.isConfirmed) return; }
     setSaving(true); setError('');
     try { await client.post(`/letter-requests/${letter.id}/decide/`, { decision, reason }); setNotice(decision === 'approve' ? 'Pengajuan disetujui. Dokumen siap dicetak untuk tanda tangan basah.' : 'Pengajuan ditolak.'); await load(); }
     catch (err: any) { setError(err.response?.data?.error || 'Pengajuan gagal diproses.'); }

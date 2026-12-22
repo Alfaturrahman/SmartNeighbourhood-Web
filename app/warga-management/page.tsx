@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import Swal from 'sweetalert2';
 import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
@@ -187,8 +188,9 @@ export default function WargaManagementPage() {
   };
 
   const handleCreateLogin = async (warga: Warga) => {
-    const email = window.prompt(`Email login untuk ${warga.name}. Email profil akan diperbarui jika berbeda.`, warga.email || '');
-    if (email === null) return;
+    const result = await Swal.fire({ icon: 'question', title: 'Buat akun login warga', text: `Email profil ${warga.name} akan diperbarui jika berbeda.`, input: 'email', inputValue: warga.email || '', inputLabel: 'Email login', inputValidator: (value: string) => value.trim() ? undefined : 'Email wajib diisi.', showCancelButton: true, confirmButtonText: 'Buat akun', cancelButtonText: 'Batal', confirmButtonColor: '#225c45' });
+    if (!result.isConfirmed) return;
+    const email = String(result.value).trim();
     try {
       setIsLoading(true);
       const result = await wargaService.createLogin(warga.id, email);
@@ -251,9 +253,9 @@ export default function WargaManagementPage() {
 
   const handleLoginStatus = async (warga: Warga) => {
     const active = !warga.login_active;
-    const reason = window.prompt(`Alasan ${active ? 'mengaktifkan' : 'menonaktifkan'} login ${warga.name}:`);
-    if (!reason?.trim()) return;
-    if (!window.confirm(`${active ? 'Aktifkan' : 'Nonaktifkan'} login ${warga.name}? Sesi sebelumnya akan berakhir.`)) return;
+    const result = await Swal.fire({ icon: active ? 'question' : 'warning', title: `${active ? 'Aktifkan' : 'Nonaktifkan'} login warga?`, text: `${warga.name} ${active ? 'dapat login kembali.' : 'akan keluar dari semua sesi.'}`, input: 'textarea', inputLabel: 'Alasan', inputPlaceholder: `Alasan ${active ? 'pengaktifan' : 'penonaktifan'} login`, inputValidator: (value: string) => value.trim() ? undefined : 'Alasan wajib diisi.', showCancelButton: true, confirmButtonText: active ? 'Ya, aktifkan' : 'Ya, nonaktifkan', cancelButtonText: 'Batal', confirmButtonColor: active ? '#225c45' : '#b14e3b' });
+    if (!result.isConfirmed) return;
+    const reason = String(result.value).trim();
     try {
       setIsLoading(true);
       await client.post(`/residents/${warga.id}/login_status/`, { active, reason: reason.trim() });

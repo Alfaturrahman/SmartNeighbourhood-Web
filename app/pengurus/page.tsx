@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
+import { showConfirmAlert } from '@/lib/swalUtils';
 
 type Staff = { id: number; name: string; email: string; position: string; active: boolean };
 const positionLabel: Record<string, string> = { bendahara: 'Bendahara', sekretaris: 'Sekretaris', penagih: 'Petugas penagihan' };
@@ -48,14 +49,16 @@ export default function PengurusPage() {
     finally { setSaving(false); }
   };
   const toggle = async (item: Staff) => {
-    if (!window.confirm(`${item.active ? 'Nonaktifkan' : 'Aktifkan'} akun ${item.name}?`)) return;
+    const result = await showConfirmAlert(`${item.active ? 'Nonaktifkan' : 'Aktifkan'} akun?`, `${item.name} ${item.active ? 'tidak dapat login sampai diaktifkan kembali.' : 'dapat login kembali.'}`, item.active ? 'Ya, nonaktifkan' : 'Ya, aktifkan');
+    if (!result.isConfirmed) return;
     setSaving(true);
     try { await client.post(`/rt-staff/${item.id}/set_active/`, { active: !item.active }); await load(); }
     catch { setError('Status pengurus gagal diubah.'); }
     finally { setSaving(false); }
   };
   const reset = async (item: Staff) => {
-    if (!window.confirm(`Reset sandi ${item.name}? Sesi lama akan berakhir.`)) return;
+    const result = await showConfirmAlert('Reset sandi pengurus?', `Sesi lama ${item.name} akan berakhir.`, 'Ya, reset sandi');
+    if (!result.isConfirmed) return;
     setSaving(true);
     try {
       const { data } = await client.post(`/rt-staff/${item.id}/reset_password/`);

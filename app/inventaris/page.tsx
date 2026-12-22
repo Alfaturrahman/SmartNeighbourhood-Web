@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import client from '@/services/api';
 import Modal from '@/components/Modal';
 import ExcelActions from '@/components/ExcelActions';
+import Swal from 'sweetalert2';
 
 type Asset = { id: number; name: string; quantity: number; condition: 'good' | 'repair' | 'damaged'; notes: string; active: boolean; available: number };
 type Loan = { id: number; asset_name: string; resident_name: string; quantity: number; borrowed_on: string; due_on: string | null; returned_on: string | null };
@@ -63,8 +64,13 @@ export default function InventarisPage() {
     finally { setSaving(false); }
   };
   const returnItem = async (loan: Loan) => {
-    const returnedOn = window.prompt('Tanggal pengembalian (YYYY-MM-DD):', today());
-    if (!returnedOn || !window.confirm(`Catat pengembalian ${loan.asset_name} sebanyak ${loan.quantity}?`)) return;
+    const result = await Swal.fire({
+      icon: 'question', title: 'Catat pengembalian?', text: `${loan.asset_name} sebanyak ${loan.quantity} akan dikembalikan.`,
+      input: 'date', inputValue: today(), inputLabel: 'Tanggal pengembalian', inputValidator: (value: string) => value ? undefined : 'Tanggal wajib diisi.',
+      showCancelButton: true, confirmButtonText: 'Ya, catat', cancelButtonText: 'Batal', confirmButtonColor: '#225c45',
+    });
+    if (!result.isConfirmed) return;
+    const returnedOn = String(result.value);
     setSaving(true); setError('');
     try { await client.post(`/asset-loans/${loan.id}/return_item/`, { returned_on: returnedOn }); setNotice('Pengembalian dicatat.'); await load(); }
     catch (err) { setError(detail(err)); } finally { setSaving(false); }
