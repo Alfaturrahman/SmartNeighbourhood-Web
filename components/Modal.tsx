@@ -39,13 +39,14 @@ export default function Modal({ isOpen, title, onClose, children, size = 'md', d
     xl: 'max-w-xl',
     '2xl': 'max-w-2xl',
   };
+  const headerDescription = description ?? (/Tambah|Edit|Buat|Catat|Ajukan|Pembayaran|Kirim|Jawab|Reset|Sampaikan/i.test(title) ? 'Lengkapi data dengan teliti sebelum menyimpan.' : undefined);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className={`form-dialog bg-white rounded-2xl shadow-2xl w-full mx-4 max-h-[90vh] overflow-y-auto ${sizeClasses[size]} border border-[#e2e9e1] animate-in fade-in zoom-in-95 duration-200`}>
         {/* Header */}
         <div className="form-dialog-header flex items-start justify-between gap-4 px-6 py-5 border-b border-[#e2e9e1]">
-          <div><p className="text-[10px] font-bold tracking-[.16em] text-[#7a947f] mb-1">LAYANAN RT</p><h2 className="text-lg font-bold text-[#225c45]">{title}</h2>{description && <p className="mt-1 text-sm text-[#718076] leading-5">{description}</p>}</div>
+          <div><p className="text-[10px] font-bold tracking-[.16em] text-[#7a947f] mb-1">LAYANAN RT</p><h2 className="text-lg font-bold text-[#225c45]">{title}</h2>{headerDescription && <p className="mt-1 text-sm text-[#718076] leading-5">{headerDescription}</p>}</div>
           <button
             onClick={onClose}
             type="button"
