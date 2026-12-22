@@ -23,6 +23,7 @@ const MENU_ITEMS: MenuItem[] = [
   { href: '/pengurus', label: 'Pengurus', icon: '◉', roles: ['rt'] },
   { href: '/surat', label: 'Persuratan', icon: '▤', roles: ['rt', 'staff', 'warga'] },
   { href: '/inventaris', label: 'Inventaris', icon: '▦', roles: ['rt', 'staff'] },
+  { href: '/agenda', label: 'Agenda RT', icon: '◷', roles: ['rt', 'staff', 'warga'] },
   { href: '/security-personnel', label: 'Petugas Keamanan', icon: '◇', roles: ['rt'] },
   { href: '/security-schedule', label: 'Jadwal Keamanan', icon: '▦', roles: ['rt'] },
   { href: '/jadwal-jaga', label: 'Jadwal Hari Ini', icon: '◷', roles: ['rt', 'warga'] },
@@ -46,9 +47,9 @@ export default function Sidebar({ onClose }: SidebarProps) {
 
   const visibleMenuItems = MENU_ITEMS.filter((item) =>
     item.roles.includes(userRole || 'warga') && (userRole !== 'staff' ||
-      (staffPosition === 'bendahara' && ['/kas', '/iuran'].includes(item.href)) ||
-      (staffPosition === 'sekretaris' && ['/warga-management', '/rumah-kk', '/surat', '/inventaris'].includes(item.href)) ||
-      (staffPosition === 'penagih' && item.href === '/iuran'))
+      (staffPosition === 'bendahara' && ['/kas', '/iuran', '/agenda'].includes(item.href)) ||
+      (staffPosition === 'sekretaris' && ['/warga-management', '/rumah-kk', '/surat', '/inventaris', '/agenda'].includes(item.href)) ||
+      (staffPosition === 'penagih' && ['/iuran', '/agenda'].includes(item.href)))
   );
 
   const handleNavigate = () => {
