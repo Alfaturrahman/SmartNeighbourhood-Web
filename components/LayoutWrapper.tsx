@@ -18,7 +18,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
   const router = useRouter();
 
   // Check if we're on login/landing page BEFORE rendering
-  const isLoginOrLandingPage = pathname === '/login' || pathname === '/';
+  const isPublicPage = pathname === '/login' || pathname === '/' || pathname.startsWith('/daftar/');
 
   useEffect(() => {
     setIsMounted(true);
@@ -28,7 +28,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
     setIsLoggedIn(logged);
 
     // If not logged in dan bukan di login page, redirect to login
-    if (!logged && pathname !== '/login' && pathname !== '/') {
+    if (!logged && !isPublicPage) {
       router.push('/login');
     } else if (pathname === '/rt-management' || pathname.startsWith('/rt-management/')) {
       // RW remains an internal database owner in RT-only mode.
@@ -49,7 +49,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
 
   // CRITICAL: Render without layout untuk login page atau landing page
   // Ini harus dicek SEBELUM conditional rendering untuk avoid layout flashing
-  if (isLoginOrLandingPage) {
+  if (isPublicPage) {
     return <>{children}</>;
   }
 
