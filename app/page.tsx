@@ -16,7 +16,7 @@ export default function Home() {
             <span className="landing-brand-mark" aria-hidden="true">R</span>
             <span>Ruang RT<small>UNTUK LINGKUNGAN KITA</small></span>
           </Link>
-          <nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><Link href="/login" className="landing-header-login">Masuk <span aria-hidden="true">↗</span></Link></nav>
+          <nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><Link href="/daftar/1">Daftar warga</Link><Link href="/login" className="landing-header-login">Masuk <span aria-hidden="true">↗</span></Link></nav>
         </header>
 
         <section className="landing-hero">
@@ -24,7 +24,7 @@ export default function Home() {
             <span className="landing-eyebrow"><span /> LEBIH DEKAT DENGAN LINGKUNGAN</span>
             <h1>Lingkungan rukun, <em>urusan lebih mudah.</em></h1>
             <p>Satu tempat untuk mengelola informasi warga, berbagi kabar, dan menjaga lingkungan bersama.</p>
-            <div className="landing-hero-actions"><Link href="/login" className="landing-button">Masuk ke Ruang RT <span aria-hidden="true">↗</span></Link><a href="#fitur" className="landing-secondary">Kenali fiturnya <span aria-hidden="true">↓</span></a></div>
+            <div className="landing-hero-actions"><Link href="/login" className="landing-button">Masuk ke Ruang RT <span aria-hidden="true">↗</span></Link><Link href="/daftar/1" className="landing-secondary">Daftar sebagai warga <span aria-hidden="true">→</span></Link></div>
           </div>
           <div className="landing-art" aria-hidden="true">
             <div className="landing-art-sun" />
@@ -41,7 +41,7 @@ export default function Home() {
           <div className="landing-grid">{features.map((feature) => <article className="landing-card" key={feature.number}><div className="landing-card-top"><span>{feature.number}</span><span aria-hidden="true">✳</span></div><h3>{feature.title}</h3><p>{feature.description}</p></article>)}</div>
         </section>
 
-        <section className="landing-cta"><div><p className="landing-label">UNTUK PENGURUS & WARGA</p><h2>Yuk, bangun lingkungan<br /><em>yang lebih terhubung.</em></h2><p>Masuk untuk melihat informasi dan aktivitas lingkungan Anda.</p></div><Link href="/login" className="landing-button landing-button-light">Masuk sekarang <span aria-hidden="true">↗</span></Link></section>
+        <section className="landing-cta"><div><p className="landing-label">UNTUK PENGURUS & WARGA</p><h2>Yuk, bangun lingkungan<br /><em>yang lebih terhubung.</em></h2><p>Warga baru dapat mengajukan pendaftaran online. Pengurus RT akan memverifikasi akun.</p></div><div className="landing-hero-actions"><Link href="/daftar/1" className="landing-button landing-button-light">Daftar warga <span aria-hidden="true">↗</span></Link><Link href="/login" className="landing-secondary">Masuk <span aria-hidden="true">→</span></Link></div></section>
         <footer className="landing-footer"><strong>Ruang RT.</strong><span>Dibuat untuk lingkungan yang lebih dekat.</span><Link href="/login">Masuk</Link></footer>
       </div>
     </main>
