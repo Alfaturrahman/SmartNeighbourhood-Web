@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const features = [
   { number: '01', title: 'Data warga', description: 'Simpan dan temukan informasi warga dengan lebih teratur.' },
@@ -27,12 +28,8 @@ export default function Home() {
             <div className="landing-hero-actions"><Link href="/login" className="landing-button">Masuk ke Ruang RT <span aria-hidden="true">↗</span></Link><Link href="/daftar/1" className="landing-secondary">Daftar sebagai warga <span aria-hidden="true">→</span></Link></div>
           </div>
           <div className="landing-art" aria-hidden="true">
-            <div className="landing-art-sun" />
-            <div className="landing-art-hill landing-art-hill-back" />
-            <div className="landing-art-hill landing-art-hill-front" />
-            <div className="landing-house house-one"><i /><b /><span /></div>
-            <div className="landing-house house-two"><i /><b /><span /></div>
-            <div className="landing-art-note"><span>BERSAMA LEBIH BAIK</span><strong>Mulai dari<br />lingkungan kita.</strong><small>RT yang terhubung, warga yang nyaman.</small></div>
+            <Image className="landing-rt-logo" src="/rt08-logo.jpeg" alt="Logo RT 08 Villa Muka Kuning" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+            <div className="landing-art-note"><span>RT 08</span><strong>Villa Muka<br />Kuning.</strong><small>Ruang warga yang terhubung.</small></div>
           </div>
         </section>
 
